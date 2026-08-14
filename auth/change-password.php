@@ -46,7 +46,7 @@ require __DIR__ . '/../includes/header.php';
                     <?php if (!empty($me['photo'])): ?>
                         <img src="<?= e(url('/uploads/photos/' . rawurlencode($me['photo']))) ?>" class="rounded-circle" width="56" height="56" style="object-fit:cover;" alt="">
                     <?php else: ?>
-                        <span class="avatar d-inline-flex align-items-center justify-content-center rounded-circle bg-primary text-white" style="width:56px;height:56px;"><i class="fas fa-user"></i></span>
+                        <span class="d-inline-flex align-items-center justify-content-center rounded-circle text-white" style="width:56px;height:56px;background:var(--brand-gradient);"><i class="fas fa-user"></i></span>
                     <?php endif; ?>
                     <div>
                         <h5 class="mb-0"><?= e($me['name']) ?></h5>
@@ -55,10 +55,10 @@ require __DIR__ . '/../includes/header.php';
                 </div>
 
                 <?php if ($error): ?>
-                    <div class="alert alert-danger py-2 small"><?= e($error) ?></div>
+                    <div class="alert alert-danger"><?= e($error) ?></div>
                 <?php endif; ?>
                 <?php if ($success): ?>
-                    <div class="alert alert-success py-2 small"><?= e($success) ?></div>
+                    <div class="alert alert-success"><?= e($success) ?></div>
                 <?php endif; ?>
 
                 <form method="post" class="mb-0">
@@ -75,7 +75,7 @@ require __DIR__ . '/../includes/header.php';
                         <label class="form-label">Confirm New Password</label>
                         <input type="password" name="confirm_password" class="form-control" required minlength="6">
                     </div>
-                    <button type="submit" class="btn btn-primary"><i class="fas fa-key me-2"></i>Update Password</button>
+                    <button type="submit" class="btn btn-primary btn-lg w-100"><i class="fas fa-key me-2"></i>Update password</button>
                 </form>
             </div>
         </div>

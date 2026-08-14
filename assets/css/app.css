@@ -231,6 +231,7 @@ hr { border-color: var(--border); opacity: 1; }
     position: sticky; top: 0; z-index: 1020;
     display: flex; align-items: center; justify-content: space-between; gap: 1rem;
     padding: .7rem 1.35rem;
+    background: var(--surface); /* fallback for browsers without color-mix() */
     background: color-mix(in srgb, var(--surface) 82%, transparent);
     backdrop-filter: saturate(180%) blur(12px);
     -webkit-backdrop-filter: saturate(180%) blur(12px);
@@ -300,11 +301,10 @@ hr { border-color: var(--border); opacity: 1; }
    5. Page header (title block above content)
    -------------------------------------------------------------------------- */
 .page-head {
-    display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
-    gap: .85rem; margin-bottom: 1.15rem;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: .75rem; margin-bottom: 1.1rem;
 }
-.page-head h1 { font-size: 1.35rem; font-weight: 700; margin: 0; }
-.page-head .lead-sub { color: var(--text-muted); font-size: .85rem; margin: .15rem 0 0; }
+.page-head .lead-sub { color: var(--text-muted); font-size: .86rem; }
 
 /* --------------------------------------------------------------------------
    6. Cards
@@ -398,6 +398,20 @@ hr { border-color: var(--border); opacity: 1; }
     font-size: .78rem;
 }
 
+/* Horizontal scroll hint on narrow screens */
+@media (max-width: 767.98px) {
+    .table-responsive {
+        -webkit-overflow-scrolling: touch;
+        background:
+            linear-gradient(to right, var(--surface) 30%, rgba(255, 255, 255, 0)) left / 40px 100% no-repeat,
+            linear-gradient(to left, var(--surface) 30%, rgba(255, 255, 255, 0)) right / 40px 100% no-repeat,
+            radial-gradient(farthest-side at 0 50%, rgba(16, 24, 40, .12), transparent) left / 14px 100% no-repeat,
+            radial-gradient(farthest-side at 100% 50%, rgba(16, 24, 40, .12), transparent) right / 14px 100% no-repeat;
+        background-attachment: local, local, scroll, scroll;
+    }
+    .table thead th, .table tbody td { padding-inline: .7rem; }
+}
+
 /* Empty state */
 .empty-state { padding: 2.5rem 1rem; text-align: center; color: var(--text-muted); }
 .empty-state i { font-size: 1.9rem; color: var(--text-subtle); display: block; margin-bottom: .6rem; opacity: .7; }
@@ -468,12 +482,16 @@ textarea.form-control { min-height: 92px; }
 /* Filter toolbar card */
 .filter-card .card-body { padding: .9rem 1.05rem; }
 
+/* Status tab strip (workbook / worksheet lists) */
+.tab-count-on { background: rgba(255, 255, 255, .25) !important; color: #fff !important; }
+
 /* Sticky form action bar */
 .form-actions {
     position: sticky; bottom: 0; z-index: 10;
     display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .6rem;
     margin: 1.25rem -1.35rem -2rem;
     padding: .85rem 1.35rem;
+    background: var(--surface); /* fallback for browsers without color-mix() */
     background: color-mix(in srgb, var(--surface) 88%, transparent);
     backdrop-filter: saturate(180%) blur(10px);
     -webkit-backdrop-filter: saturate(180%) blur(10px);

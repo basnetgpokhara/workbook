@@ -130,16 +130,16 @@ require __DIR__ . '/includes/header.php';
 <div class="row justify-content-center">
     <div class="col-lg-8">
         <?php if ($saved): ?>
-            <div class="alert alert-success py-2 small"><i class="fas fa-check-circle me-2"></i>Settings saved successfully.</div>
+            <div class="alert alert-success"><i class="fas fa-check-circle me-2"></i>Settings saved successfully.</div>
         <?php endif; ?>
         <?php if ($logoError): ?>
-            <div class="alert alert-danger py-2 small"><?= e($logoError) ?></div>
+            <div class="alert alert-danger"><?= e($logoError) ?></div>
         <?php endif; ?>
         <?php if ($faviconError): ?>
-            <div class="alert alert-danger py-2 small"><?= e($faviconError) ?></div>
+            <div class="alert alert-danger"><?= e($faviconError) ?></div>
         <?php endif; ?>
         <?php if ($principalSigError): ?>
-            <div class="alert alert-danger py-2 small"><?= e($principalSigError) ?></div>
+            <div class="alert alert-danger"><?= e($principalSigError) ?></div>
         <?php endif; ?>
 
         <form method="post" enctype="multipart/form-data">
@@ -274,7 +274,7 @@ require __DIR__ . '/includes/header.php';
                     </div>
                     <div class="table-responsive">
                         <table class="table table-sm align-middle" style="min-width:640px;">
-                            <thead class="table-light">
+                            <thead>
                                 <tr>
                                     <th class="small">Period</th>
                                     <th class="small"><?= e($sA['name']) ?> start</th>

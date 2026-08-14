@@ -261,7 +261,7 @@ require __DIR__ . '/../includes/header.php';
 </div>
 
 <?php if ($canEdit && !$assignments): ?>
-    <div class="alert alert-warning py-2 small">
+    <div class="alert alert-warning">
         <i class="fas fa-triangle-exclamation me-2"></i>This teacher has no active assignments for the current academic year.
         <a href="<?= url('/assignments/index.php?teacher_id=' . $teacherId) ?>" class="text-primary">Assign classes & subjects first</a>.
     </div>

@@ -129,7 +129,7 @@ require __DIR__ . '/../includes/header.php';
     ?>
         <a href="<?= e($tabUrl($key)) ?>" class="btn btn-sm <?= $on ? 'btn-primary' : 'btn-light' ?>">
             <?= e($label) ?>
-            <span class="badge <?= $on ? 'bg-light text-dark' : 'bg-secondary' ?> ms-1"><?= (int)($statusCounts[$key] ?? 0) ?></span>
+            <span class="badge <?= $on ? 'tab-count-on' : 'bg-secondary' ?> ms-1"><?= (int)($statusCounts[$key] ?? 0) ?></span>
         </a>
     <?php endforeach; ?>
 </div>

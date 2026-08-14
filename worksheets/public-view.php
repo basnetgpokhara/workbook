@@ -40,11 +40,10 @@ if ($ws) {
     <?= favicon_link() ?>
     <link rel="stylesheet" href="<?= url('/assets/mdb/css/mdb.min.css') ?>">
     <link rel="stylesheet" href="<?= url('/assets/fontawesome/css/all.min.css') ?>">
+    <link rel="stylesheet" href="<?= url('/assets/css/app.css') ?>">
     <style>
-        body { background:#f2f4f8; font-family:"Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color:#4b5563; }
         .topbar { background:#0d1523; color:#cbd5e1; }
-        .sheet-card { border:0; border-radius:1rem; box-shadow:0 1px 4px rgba(16,24,40,.10); }
-        .badge { font-weight:500; }
+        .sheet-card { border-radius: var(--radius-lg); }
         .file-link:hover { text-decoration:none; }
     </style>
 </head>
@@ -113,23 +112,23 @@ if ($ws) {
         <div class="row g-3 mb-3">
             <div class="col-lg-6">
                 <div class="card sheet-card h-100">
-                    <div class="card-header"><i class="fa-solid fa-align-left me-2 text-primary"></i>Description</div>
+                    <div class="card-header"><span><span class="head-ico soft-primary"><i class="fa-solid fa-align-left"></i></span>Description</span></div>
                     <div class="card-body"><?= nl2br(e($ws['description'] ?: 'No description.')) ?></div>
                 </div>
             </div>
             <div class="col-lg-6">
                 <div class="card sheet-card h-100">
-                    <div class="card-header"><i class="fa-solid fa-list me-2 text-primary"></i>Instructions</div>
+                    <div class="card-header"><span><span class="head-ico soft-info"><i class="fa-solid fa-list"></i></span>Instructions</span></div>
                     <div class="card-body"><?= nl2br(e($ws['instructions'] ?: 'No instructions.')) ?></div>
                 </div>
             </div>
         </div>
 
         <div class="card sheet-card mb-3">
-            <div class="card-header"><i class="fa-solid fa-paperclip me-2 text-primary"></i>Files (<?= count($files) ?>)</div>
+            <div class="card-header"><span><span class="head-ico soft-violet"><i class="fa-solid fa-paperclip"></i></span>Files</span><span class="text-muted small fw-normal"><?= count($files) ?> file<?= count($files) === 1 ? '' : 's' ?></span></div>
             <div class="card-body">
                 <?php if (!$files): ?>
-                    <p class="text-muted small mb-0">No files uploaded for this worksheet yet.</p>
+                    <div class="empty-state"><i class="fas fa-folder-open"></i><p>No files uploaded for this worksheet yet.</p></div>
                 <?php else: ?>
                     <div class="list-group">
                         <?php foreach ($files as $f): ?>

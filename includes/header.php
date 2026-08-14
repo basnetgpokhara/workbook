@@ -144,12 +144,11 @@ $todayLine = $todayBs
         <?= flash_render() ?>
         <?php if (!empty($page_subtitle) || !empty($page_actions)): ?>
             <div class="page-head">
-                <div>
-                    <h1><?= e($page_title) ?></h1>
-                    <?php if (!empty($page_subtitle)): ?>
-                        <p class="lead-sub"><?= e($page_subtitle) ?></p>
-                    <?php endif; ?>
-                </div>
+                <?php if (!empty($page_subtitle)): ?>
+                    <p class="lead-sub mb-0"><?= e($page_subtitle) ?></p>
+                <?php else: ?>
+                    <span></span>
+                <?php endif; ?>
                 <?php if (!empty($page_actions)): ?>
                     <div class="d-flex flex-wrap gap-2"><?= $page_actions ?></div>
                 <?php endif; ?>
