@@ -1,0 +1,26 @@
+/* Nepali (Bikram Sambat) date-picker widget */
+.nepali-date { position: relative; }
+.ndp-display { cursor: pointer; background: #fff; }
+.ndp-pop {
+    position: absolute; z-index: 1080; top: 100%; left: 0; margin-top: 4px;
+    min-width: 280px; background: #fff; border: 1px solid #e3e8ef; border-radius: .55rem;
+    box-shadow: 0 12px 30px rgba(16,24,40,.16); padding: 10px; user-select: none;
+}
+.ndp-pop * { box-sizing: border-box; }
+.ndp-pop.hide { display: none; }
+.ndp-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; }
+.ndp-nav { border: 0; background: #f1f4f9; color: #475467; border-radius: .4rem; width: 30px; height: 30px; line-height: 1; cursor: pointer; }
+.ndp-nav:hover { background: #e2e8f0; }
+.ndp-title { font-weight: 600; font-size: .9rem; color: #1d2939; text-align: center; flex: 1; }
+.ndp-week, .ndp-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.ndp-week span { font-size: .7rem; font-weight: 600; color: #98a2b3; text-align: center; padding: 3px 0; text-transform: uppercase; }
+.ndp-day {
+    text-align: center; padding: 5px 0; border-radius: .35rem; cursor: pointer;
+    font-size: .85rem; color: #344054; background: transparent; border: 0;
+}
+.ndp-day:hover { background: #eef4ff; color: #1d4ed8; }
+.ndp-day.other { color: #c1c9d4; }
+.ndp-day.today { background: #4f8cff; color: #fff; font-weight: 600; }
+.ndp-grid.today-set .ndp-day.ndp-today { background: #4f8cff; color: #fff; font-weight: 600; }
+.ndp-clear { cursor: pointer; }
+.ndp-display:disabled { cursor: not-allowed; background: #f2f4f8; }
