@@ -44,7 +44,7 @@ require __DIR__ . '/includes/header.php';
     <div class="card-body py-3">
         <form method="get" class="row g-2 align-items-end">
             <div class="col-6 col-md-3">
-                <label class="form-label small mb-1">Module</label>
+                <label class="form-label">Module</label>
                 <select name="module" class="form-select form-select-sm">
                     <option value="">All</option>
                     <?php foreach ($modules as $m): ?>
@@ -53,11 +53,11 @@ require __DIR__ . '/includes/header.php';
                 </select>
             </div>
             <div class="col-6 col-md-3">
-                <label class="form-label small mb-1">Action</label>
+                <label class="form-label">Action</label>
                 <input type="text" name="action" class="form-control form-control-sm" placeholder="e.g. login, approve" value="<?= e($f_action) ?>">
             </div>
             <div class="col-6 col-md-3">
-                <label class="form-label small mb-1">User</label>
+                <label class="form-label">User</label>
                 <select name="user_id" class="form-select form-select-sm">
                     <option value="">All</option>
                     <?php foreach ($users as $u): ?>
@@ -74,7 +74,7 @@ require __DIR__ . '/includes/header.php';
 </div>
 
 <div class="card">
-    <div class="card-header bg-white fw-semibold"><i class="fas fa-clock-rotate-left me-2 text-primary"></i>Activity Logs (<?= $total ?>)</div>
+    <div class="card-header"><span><span class="head-ico soft-primary"><i class="fas fa-clock-rotate-left"></i></span>Activity Logs (<?= $total ?>)</span></div>
     <div class="card-body p-0">
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
@@ -83,13 +83,13 @@ require __DIR__ . '/includes/header.php';
                 </thead>
                 <tbody>
                     <?php if (!$list): ?>
-                        <tr><td colspan="7" class="text-center text-muted py-4">No activity logs found.</td></tr>
+                        <tr><td colspan="7"><div class="empty-state"><i class="fas fa-clock-rotate-left"></i><p>No activity recorded for these filters.</p></div></td></tr>
                     <?php else: ?>
                         <?php foreach ($list as $row): ?>
                             <tr>
                                 <td><?= (int)$row['id'] ?></td>
                                 <td><?= e($row['user_name'] ?? '<system>') ?> <span class="text-muted small">(<?= e($row['role'] ?? '-') ?>)</span></td>
-                                <td><span class="badge bg-light text-dark border"><?= e($row['action']) ?></span></td>
+                                <td><span class="badge soft-muted"><?= e($row['action']) ?></span></td>
                                 <td><?= e($row['module']) ?></td>
                                 <td><?= e(mb_strimwidth($row['description'] ?? '', 0, 60, '…')) ?></td>
                                 <td class="small text-muted"><?= e($row['ip_address']) ?></td>
@@ -102,7 +102,7 @@ require __DIR__ . '/includes/header.php';
         </div>
     </div>
     <?php if ($totalPages > 1): ?>
-        <div class="card-footer bg-white py-3"><?= pagination_links($page, $totalPages) ?></div>
+        <div class="card-footer py-3"><?= pagination_links($page, $totalPages) ?></div>
     <?php endif; ?>
 </div>
 <?php require __DIR__ . '/includes/footer.php'; ?>

@@ -54,8 +54,8 @@ $typeIcon = [
 require __DIR__ . '/includes/header.php';
 ?>
 <div class="card">
-    <div class="card-header bg-white fw-semibold d-flex justify-content-between align-items-center">
-        <span><i class="fas fa-bell me-2 text-primary"></i>All Notifications</span>
+    <div class="card-header">
+        <span><span class="head-ico soft-primary"><i class="fas fa-bell"></i></span>All Notifications</span>
         <form method="post" class="d-inline">
             <?= csrf_field() ?>
             <input type="hidden" name="action" value="mark_all_read">
@@ -64,13 +64,14 @@ require __DIR__ . '/includes/header.php';
     </div>
     <div class="card-body p-0">
         <?php if (!$list): ?>
-            <div class="p-5 text-center text-muted">No notifications yet.</div>
+            <div class="empty-state"><i class="fas fa-bell-slash"></i><p>You have no notifications yet.</p></div>
         <?php else: ?>
             <div class="list-group list-group-flush">
                 <?php foreach ($list as $n): ?>
                     <?php [$icon, $color] = $typeIcon[$n['type']] ?? ['fa-circle-dot', 'primary']; ?>
-                    <div class="list-group-item d-flex gap-3 align-items-start <?= $n['is_read'] ? 'bg-white' : 'bg-primary bg-opacity-10' ?>">
-                        <span class="badge bg-<?= $color ?> bg-opacity-10 text-<?= $color ?> d-inline-flex align-items-center justify-content-center mt-1" style="width:36px;height:36px;">
+                    <div class="list-group-item d-flex gap-3 align-items-start"
+                         style="<?= $n['is_read'] ? '' : 'background:var(--brand-50); border-left:3px solid var(--brand-400);' ?>">
+                        <span class="head-ico soft-<?= $color === 'secondary' ? 'muted' : $color ?> mt-1" style="width:36px;height:36px;font-size:.9rem;">
                             <i class="fas <?= $icon ?>"></i>
                         </span>
                         <div class="flex-grow-1">
@@ -87,7 +88,7 @@ require __DIR__ . '/includes/header.php';
         <?php endif; ?>
     </div>
     <?php if ($totalPages > 1): ?>
-        <div class="card-footer bg-white py-3"><?= pagination_links($page, $totalPages) ?></div>
+        <div class="card-footer py-3"><?= pagination_links($page, $totalPages) ?></div>
     <?php endif; ?>
 </div>
 <?php require __DIR__ . '/includes/footer.php'; ?>

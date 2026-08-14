@@ -87,7 +87,7 @@ require __DIR__ . '/includes/header.php';
     <div class="col-lg-4">
         <div class="card">
             <div class="card-body text-center">
-                <div class="stat-icon mx-auto mb-3 bg-primary bg-opacity-10 text-primary" style="width:64px;height:64px;font-size:1.6rem;">
+                <div class="stat-icon mx-auto mb-3 soft-primary" style="width:64px;height:64px;font-size:1.6rem;">
                     <i class="fas fa-database"></i>
                 </div>
                 <h5 class="mb-1">Database: <?= e(DB_NAME) ?></h5>
@@ -106,14 +106,14 @@ require __DIR__ . '/includes/header.php';
 
     <div class="col-lg-8">
         <div class="card">
-            <div class="card-header bg-white fw-semibold"><i class="fas fa-hard-drive me-2 text-primary"></i>Saved Backups</div>
+            <div class="card-header"><span><span class="head-ico soft-primary"><i class="fas fa-hard-drive"></i></span>Saved Backups</span></div>
             <div class="card-body p-0">
                 <div class="table-responsive">
                     <table class="table table-hover align-middle mb-0">
                         <thead><tr><th>File</th><th>Size</th><th>Created</th><th class="text-end">Actions</th></tr></thead>
                         <tbody>
                             <?php if (!$backups): ?>
-                                <tr><td colspan="4" class="text-center text-muted py-4">No backups yet. Click "Create Backup Now".</td></tr>
+                                <tr><td colspan="4"><div class="empty-state"><i class="fas fa-database"></i><p>No backups yet — click “Create Backup Now”.</p></div></td></tr>
                             <?php else: ?>
                                 <?php foreach ($backups as $path): ?>
                                     <tr>

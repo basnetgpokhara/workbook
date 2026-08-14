@@ -79,9 +79,8 @@ require __DIR__ . '/../includes/header.php';
 <div class="row g-4">
     <div class="col-lg-4">
         <div class="card">
-            <div class="card-header bg-white fw-semibold">
-                <i class="fas <?= $editing ? 'fa-pen' : 'fa-plus' ?> me-2 text-primary"></i>
-                <?= $editing ? 'Edit Class' : 'Add New Class' ?>
+            <div class="card-header">
+                <span><span class="head-ico soft-primary"><i class="fas <?= $editing ? 'fa-pen' : 'fa-plus' ?>"></i></span><?= $editing ? 'Edit Class' : 'Add New Class' ?></span>
             </div>
             <div class="card-body">
                 <form method="post">
@@ -89,17 +88,17 @@ require __DIR__ . '/../includes/header.php';
                     <input type="hidden" name="action" value="<?= $editing ? 'update' : 'create' ?>">
                     <?php if ($editing): ?><input type="hidden" name="id" value="<?= (int)$editing['id'] ?>"><?php endif; ?>
                     <div class="mb-3">
-                        <label class="form-label small fw-semibold">Class Name</label>
+                        <label class="form-label">Class Name</label>
                         <input type="text" name="name" class="form-control" placeholder="e.g. Grade 5"
                                value="<?= e($editing['name'] ?? '') ?>" required>
                     </div>
                     <div class="mb-4">
-                        <label class="form-label small fw-semibold">Display Order</label>
+                        <label class="form-label">Display Order</label>
                         <input type="number" name="order_no" class="form-control" min="0"
                                value="<?= e($editing['order_no'] ?? 0) ?>">
                         <div class="form-text">Classes are sorted by this number (Nursery = 1, Grade 12 = 15).</div>
                     </div>
-                    <button type="submit" class="btn btn-primary"><i class="fas fa-save me-2"></i><?= $editing ? 'Update Class' : 'Save Class' ?></button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-floppy-disk me-2"></i><?= $editing ? 'Update Class' : 'Save Class' ?></button>
                     <?php if ($editing): ?>
                         <a href="<?= url('/classes/index.php') ?>" class="btn btn-light">Cancel</a>
                     <?php endif; ?>
@@ -110,7 +109,7 @@ require __DIR__ . '/../includes/header.php';
 
     <div class="col-lg-8">
         <div class="card">
-            <div class="card-header bg-white fw-semibold d-flex justify-content-between align-items-center">
+            <div class="card-header d-flex justify-content-between align-items-center">
                 <span><i class="fas fa-school me-2 text-primary"></i>All Classes (<?= count($list) ?>)</span>
             </div>
             <div class="card-body p-0">
@@ -121,7 +120,7 @@ require __DIR__ . '/../includes/header.php';
                         </thead>
                         <tbody>
                             <?php if (!$list): ?>
-                                <tr><td colspan="5" class="text-center text-muted py-4">No classes yet.</td></tr>
+                                <tr><td colspan="5"><div class="empty-state"><i class="fas fa-school"></i><p>No classes yet.</p></div></td></tr>
                             <?php else: ?>
                                 <?php foreach ($list as $row): ?>
                                     <tr>

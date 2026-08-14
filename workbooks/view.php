@@ -78,124 +78,173 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     redirect('/workbooks/view.php?id=' . $id);
 }
 
-$page_title = 'Workbook Detail';
+$page_title = 'Lesson Plan';
 $active = 'workbooks';
+
+$canEditWb   = $isAdmin || $isOwner;
+$canDeleteWb = $isAdmin || $isOwner;
+
 require __DIR__ . '/../includes/header.php';
 ?>
 
+<!-- Action bar ----------------------------------------------------------- -->
 <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
-    <div>
-        <a href="<?= url('/workbooks/index.php') ?>" class="btn btn-sm btn-light mb-1"><i class="fas fa-arrow-left me-1"></i>Back</a>
+    <div class="d-flex align-items-center gap-2">
+        <a href="<?= url('/workbooks/index.php') ?>" class="btn btn-sm btn-light"><i class="fas fa-arrow-left me-1"></i>Back</a>
         <?= status_badge($wb['status']) ?>
     </div>
-    <div class="d-flex gap-2">
-        <a href="<?= url('/workbooks/print.php?id=' . $wb['id']) ?>" target="_blank" class="btn btn-outline-secondary btn-sm"><i class="fas fa-print me-1"></i>Print / PDF</a>
-        <?php
-            $canEditWb = $isAdmin || $isOwner;
-            $canDeleteWb = $isAdmin || $isOwner;
-            ?>
-            <?php if ($canEditWb): ?>
-                <a href="<?= url('/workbooks/form.php?id=' . $wb['id']) ?>" class="btn btn-warning btn-sm"><i class="fas fa-pen me-1"></i>Edit</a>
-            <?php endif; ?>
-            <?php if ($isOwner && in_array($wb['status'], ['draft', 'rejected'], true)): ?>
-                <form method="post" class="d-inline" data-confirm="Submit this lesson plan for approval?">
-                    <?= csrf_field() ?><input type="hidden" name="action" value="submit">
-                    <button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-paper-plane me-1"></i>Submit</button>
-                </form>
-            <?php endif; ?>
-            <?php if ($isAdmin && $wb['status'] === 'submitted'): ?>
-                <form method="post" class="d-inline">
-                    <?= csrf_field() ?><input type="hidden" name="action" value="approve">
-                    <button type="submit" class="btn btn-success btn-sm" data-confirm="Approve this workbook?"><i class="fas fa-check me-1"></i>Approve</button>
-                </form>
-                <button type="button" class="btn btn-danger btn-sm" data-mdb-toggle="modal" data-mdb-target="#rejectModal"><i class="fas fa-xmark me-1"></i>Reject</button>
-            <?php endif; ?>
-            <?php if ($canDeleteWb): ?>
-                <form method="post" class="d-inline" data-confirm="Delete this workbook?">
-                    <?= csrf_field() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<?= (int)$wb['id'] ?>">
-                    <button type="submit" class="btn btn-outline-danger btn-sm"><i class="fas fa-trash me-1"></i>Delete</button>
-                </form>
-            <?php endif; ?>
+    <div class="d-flex flex-wrap gap-2">
+        <a href="<?= url('/workbooks/print.php?id=' . $wb['id']) ?>" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="fas fa-print me-1"></i>Print / PDF</a>
+        <?php if ($canEditWb): ?>
+            <a href="<?= url('/workbooks/form.php?id=' . $wb['id']) ?>" class="btn btn-sm btn-outline-warning"><i class="fas fa-pen me-1"></i>Edit</a>
+        <?php endif; ?>
+        <?php if ($isOwner && in_array($wb['status'], ['draft', 'rejected'], true)): ?>
+            <form method="post" class="d-inline" data-confirm="Submit this lesson plan for approval?">
+                <?= csrf_field() ?><input type="hidden" name="action" value="submit">
+                <button type="submit" class="btn btn-sm btn-primary"><i class="fas fa-paper-plane me-1"></i>Submit for approval</button>
+            </form>
+        <?php endif; ?>
+        <?php if ($isAdmin && $wb['status'] === 'submitted'): ?>
+            <form method="post" class="d-inline">
+                <?= csrf_field() ?><input type="hidden" name="action" value="approve">
+                <button type="submit" class="btn btn-sm btn-success" data-confirm="Approve this workbook?"><i class="fas fa-check me-1"></i>Approve</button>
+            </form>
+            <button type="button" class="btn btn-sm btn-danger" data-mdb-toggle="modal" data-mdb-target="#rejectModal"><i class="fas fa-xmark me-1"></i>Reject</button>
+        <?php endif; ?>
+        <?php if ($canDeleteWb): ?>
+            <form method="post" class="d-inline" data-confirm="Delete this workbook? This cannot be undone.">
+                <?= csrf_field() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<?= (int)$wb['id'] ?>">
+                <button type="submit" class="btn btn-sm btn-outline-danger btn-icon" title="Delete"><i class="fas fa-trash"></i></button>
+            </form>
+        <?php endif; ?>
     </div>
 </div>
 
-<div class="card mb-3">
-    <div class="card-body">
-        <div class="row g-3 small">
-            <div class="col-md-3"><div class="text-muted">Teacher</div><div class="fw-semibold"><?= e($wb['teacher_name']) ?></div></div>
-            <div class="col-md-3"><div class="text-muted">Class / Section</div><div class="fw-semibold"><?= e($wb['class_name'] . ' - ' . $wb['section_name']) ?></div></div>
-            <div class="col-md-2"><div class="text-muted">Subject</div><div class="fw-semibold"><?= e($wb['subject_name']) ?></div></div>
-            <div class="col-md-2"><div class="text-muted">Lesson Date</div><div class="fw-semibold"><?= format_date($wb['lesson_date']) ?></div></div>
-            <div class="col-md-2"><div class="text-muted">Academic Year</div><div class="fw-semibold"><?= e($wb['academic_year']) ?></div></div>
-        </div>
-        <hr>
-        <h4 class="mb-1"><?= e($wb['lesson_title']) ?></h4>
-        <div class="text-muted small mb-3">
-            <?php if ($wb['period']): ?><span class="me-3"><i class="fas fa-clock me-1"></i><?= e($wb['period']) ?></span><?php endif; ?>
-            <?php if ($wb['chapter']): ?><span class="me-3"><i class="fas fa-book me-1"></i><?= e($wb['chapter']) ?></span><?php endif; ?>
-            <?php if ($wb['topic']): ?><span><i class="fas fa-tag me-1"></i><?= e($wb['topic']) ?></span><?php endif; ?>
-        </div>
-    </div>
-</div>
-
-<?php
-$sections = [
-    'Study Materials Used'     => $wb['study_material'],
-    'Learning Objectives'      => $wb['learning_objectives'],
-    'Teaching Methodology'     => $wb['teaching_method'],
-    'Teaching Activities'      => $wb['teaching_activity'],
-    'Student Activities'       => $wb['student_activity'],
-    'Assessment Method'        => $wb['assessment'],
-    'Homework'                 => $wb['homework'],
-    'Remarks'                  => $wb['remarks'],
-    'Next Lesson Plan'         => $wb['next_lesson_plan'],
-];
-?>
-<div class="card mb-3">
-    <div class="card-header bg-white fw-semibold"><i class="fas fa-list-check me-2 text-primary"></i>Lesson Plan Details</div>
-    <div class="card-body">
-        <?php foreach ($sections as $title => $value): ?>
-            <?php if ($value !== '' && $value !== null): ?>
-                <div class="mb-3">
-                    <div class="fw-semibold text-primary small text-uppercase mb-1"><?= e($title) ?></div>
-                    <div class="text-dark"><?= nl2br(e($value)) ?></div>
+<div class="row g-3">
+    <!-- Main column -->
+    <div class="col-lg-8">
+        <!-- Lesson header -->
+        <div class="card mb-3">
+            <div class="card-body">
+                <h2 class="h4 fw-bold mb-2"><?= e($wb['lesson_title']) ?></h2>
+                <div class="d-flex flex-wrap gap-2">
+                    <?php if ($wb['period']): ?><span class="chip"><i class="fas fa-clock"></i><?= e($wb['period']) ?></span><?php endif; ?>
+                    <?php if ($wb['chapter']): ?><span class="chip"><i class="fas fa-book"></i><?= e($wb['chapter']) ?></span><?php endif; ?>
+                    <?php if ($wb['topic']): ?><span class="chip"><i class="fas fa-tag"></i><?= e($wb['topic']) ?></span><?php endif; ?>
+                    <span class="chip"><i class="fas fa-calendar-day"></i><?= format_date($wb['lesson_date']) ?></span>
                 </div>
-            <?php endif; ?>
-        <?php endforeach; ?>
-    </div>
-</div>
+            </div>
+        </div>
 
-<?php if ($wb['admin_remark']): ?>
-    <div class="card mb-3 border-start border-4 <?= $wb['status'] === 'rejected' ? 'border-danger' : 'border-success' ?>">
-        <div class="card-body">
-            <div class="fw-semibold small text-uppercase text-muted mb-1">Admin <?= $wb['status'] === 'rejected' ? 'Rejection' : 'Remark' ?> (<?= format_datetime($wb['reviewed_at']) ?>)</div>
-            <div class="text-dark"><?= nl2br(e($wb['admin_remark'])) ?></div>
+        <?php
+        $sections = [
+            'Study Materials Used' => ['fa-boxes-stacked', $wb['study_material']],
+            'Learning Objectives'  => ['fa-bullseye',      $wb['learning_objectives']],
+            'Teaching Methodology' => ['fa-lightbulb',     $wb['teaching_method']],
+            'Teaching Activities'  => ['fa-person-chalkboard', $wb['teaching_activity']],
+            'Student Activities'   => ['fa-children',      $wb['student_activity']],
+            'Assessment Method'    => ['fa-clipboard-check', $wb['assessment']],
+            'Homework'             => ['fa-house-laptop',  $wb['homework']],
+            'Remarks'              => ['fa-comment-dots',  $wb['remarks']],
+            'Next Lesson Plan'     => ['fa-forward',       $wb['next_lesson_plan']],
+        ];
+        $filled = array_filter($sections, fn($s) => $s[1] !== '' && $s[1] !== null);
+        ?>
+        <div class="card mb-3">
+            <div class="card-header">
+                <span><span class="head-ico soft-primary"><i class="fas fa-list-check"></i></span>Lesson Plan Details</span>
+                <span class="text-muted small fw-normal"><?= count($filled) ?> of <?= count($sections) ?> sections filled</span>
+            </div>
+            <div class="card-body">
+                <?php if (!$filled): ?>
+                    <div class="empty-state"><i class="fas fa-file-pen"></i><p>No lesson details have been filled in yet.</p></div>
+                <?php else: ?>
+                    <div class="row g-3">
+                        <?php foreach ($filled as $title => [$icon, $value]): ?>
+                            <div class="col-md-6">
+                                <div class="h-100 p-3 rounded-3" style="background:var(--surface-2); border:1px solid var(--border);">
+                                    <div class="d-flex align-items-center gap-2 mb-2">
+                                        <span class="head-ico soft-primary"><i class="fas <?= $icon ?>"></i></span>
+                                        <span class="fw-semibold small text-uppercase" style="letter-spacing:.05em;"><?= e($title) ?></span>
+                                    </div>
+                                    <div style="font-size:.875rem;"><?= nl2br(e($value)) ?></div>
+                                </div>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                <?php endif; ?>
+            </div>
+        </div>
+
+        <?php if ($wb['admin_remark']): ?>
+            <?php $rejected = $wb['status'] === 'rejected'; ?>
+            <div class="card mb-3" style="border-left:4px solid <?= $rejected ? 'var(--accent-rose)' : 'var(--accent-green)' ?>;">
+                <div class="card-body">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <span class="head-ico <?= $rejected ? 'soft-danger' : 'soft-success' ?>">
+                            <i class="fas <?= $rejected ? 'fa-circle-xmark' : 'fa-circle-check' ?>"></i>
+                        </span>
+                        <span class="fw-semibold small text-uppercase" style="letter-spacing:.05em;">
+                            Admin <?= $rejected ? 'rejection' : 'remark' ?>
+                        </span>
+                        <span class="text-muted small ms-auto"><?= format_datetime($wb['reviewed_at']) ?></span>
+                    </div>
+                    <div style="font-size:.9rem;"><?= nl2br(e($wb['admin_remark'])) ?></div>
+                </div>
+            </div>
+        <?php endif; ?>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="col-lg-4">
+        <div class="card mb-3">
+            <div class="card-header"><span><span class="head-ico soft-muted"><i class="fas fa-circle-info"></i></span>Details</span></div>
+            <div class="card-body">
+                <?php
+                $meta = [
+                    ['fa-chalkboard-user', 'Teacher',       $wb['teacher_name']],
+                    ['fa-school',          'Class / Section', $wb['class_name'] . ' - ' . $wb['section_name']],
+                    ['fa-book',            'Subject',       $wb['subject_name']],
+                    ['fa-calendar-day',    'Lesson date',   format_date($wb['lesson_date'])],
+                    ['fa-calendar-days',   'Academic year', $wb['academic_year']],
+                ];
+                foreach ($meta as [$icon, $label, $value]):
+                ?>
+                    <div class="d-flex align-items-center gap-3 py-2" style="border-bottom:1px solid var(--border);">
+                        <span class="head-ico soft-muted"><i class="fas <?= $icon ?>"></i></span>
+                        <div class="min-w-0">
+                            <div class="text-muted" style="font-size:.72rem; text-transform:uppercase; letter-spacing:.06em;"><?= e($label) ?></div>
+                            <div class="fw-semibold" style="font-size:.875rem;"><?= e($value) ?></div>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+                <div class="text-muted small pt-3">
+                    <div>Created <?= format_datetime($wb['created_at']) ?></div>
+                    <div>Updated <?= format_datetime($wb['updated_at']) ?></div>
+                </div>
+            </div>
         </div>
     </div>
-<?php endif; ?>
-
-<div class="text-muted small mb-3">
-    Created: <?= format_datetime($wb['created_at']) ?> &nbsp;•&nbsp; Updated: <?= format_datetime($wb['updated_at']) ?>
 </div>
 
 <!-- Reject modal -->
 <div class="modal fade" id="rejectModal" tabindex="-1" aria-labelledby="rejectModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <form method="post">
                 <?= csrf_field() ?>
                 <input type="hidden" name="action" value="reject">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="rejectModalLabel">Reject Workbook</h5>
+                    <h5 class="modal-title" id="rejectModalLabel">Reject lesson plan</h5>
                     <button type="button" class="btn-close" data-mdb-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <label class="form-label small fw-semibold">Reason / Remark *</label>
-                    <textarea name="admin_remark" class="form-control" rows="3" placeholder="Explain why this lesson plan is rejected..." required></textarea>
+                    <label class="form-label">Reason / remark *</label>
+                    <textarea name="admin_remark" class="form-control" rows="3" placeholder="Explain why this lesson plan is rejected…" required></textarea>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-light" data-mdb-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn btn-danger">Reject Workbook</button>
+                    <button type="submit" class="btn btn-danger">Reject lesson plan</button>
                 </div>
             </form>
         </div>

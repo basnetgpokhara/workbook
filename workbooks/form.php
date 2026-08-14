@@ -244,19 +244,23 @@ if (!$editing && !$assignments) {
 
 $page_title = $editing ? 'Edit Lesson Plan' : 'New Lesson Plan';
 $active = 'workbooks';
+$page_subtitle = $editing
+    ? 'Update the plan and re-submit it for approval when you are done.'
+    : 'Pick a period from your timetable, then describe the lesson.';
+$page_actions = '<a href="' . url('/workbooks/index.php') . '" class="btn btn-light"><i class="fas fa-arrow-left me-2"></i>Back to list</a>';
 require __DIR__ . '/../includes/header.php';
 ?>
-<form method="post">
+<form method="post" data-submit-once>
     <?= csrf_field() ?>
     <input type="hidden" name="action" value="save_draft">
 
     <!-- Lesson meta -->
     <div class="card mb-3">
-        <div class="card-header bg-white fw-semibold"><i class="fas fa-circle-info me-2 text-primary"></i>Lesson Details</div>
+        <div class="card-header"><span><span class="head-ico soft-primary"><i class="fas fa-circle-info"></i></span>Lesson Details</span></div>
         <div class="card-body">
             <div class="row g-3">
                 <div class="col-md-3">
-                    <label class="form-label small fw-semibold">Lesson Date *</label>
+                    <label class="form-label">Lesson Date *</label>
                     <div class="nepali-date">
                         <div class="input-group">
                             <input type="text" class="form-control ndp-display" readonly placeholder="Select BS date" autocomplete="off">
@@ -266,19 +270,19 @@ require __DIR__ . '/../includes/header.php';
                     </div>
                 </div>
                 <div class="col-md-3">
-                    <label class="form-label small fw-semibold">Period</label>
+                    <label class="form-label">Period</label>
                     <input type="text" name="period" class="form-control" placeholder="e.g. Period 3" value="<?= e(fv('period')) ?>">
                 </div>
                 <div class="col-md-3">
-                    <label class="form-label small fw-semibold">Chapter</label>
+                    <label class="form-label">Chapter</label>
                     <input type="text" name="chapter" class="form-control" placeholder="e.g. Chapter 1: Integers" value="<?= e(fv('chapter')) ?>">
                 </div>
                 <div class="col-md-3">
-                    <label class="form-label small fw-semibold">Topic</label>
+                    <label class="form-label">Topic</label>
                     <input type="text" name="topic" class="form-control" placeholder="e.g. Adding Integers" value="<?= e(fv('topic')) ?>">
                 </div>
                 <div class="col-md-3">
-                    <label class="form-label small fw-semibold">Class *</label>
+                    <label class="form-label">Class *</label>
                     <select name="class_id" class="form-select" required>
                         <option value="">-- Select --</option>
                         <?php foreach ($classOpts as $cid => $cname): ?>
@@ -287,7 +291,7 @@ require __DIR__ . '/../includes/header.php';
                     </select>
                 </div>
                 <div class="col-md-3">
-                    <label class="form-label small fw-semibold">Section *</label>
+                    <label class="form-label">Section *</label>
                     <select name="section_id" class="form-select" required>
                         <option value="">-- Select --</option>
                         <?php foreach ($sectionOpts as $sid => $sname): ?>
@@ -296,7 +300,7 @@ require __DIR__ . '/../includes/header.php';
                     </select>
                 </div>
                 <div class="col-md-3">
-                    <label class="form-label small fw-semibold">Subject *</label>
+                    <label class="form-label">Subject *</label>
                     <select name="subject_id" class="form-select" required>
                         <option value="">-- Select --</option>
                         <?php foreach ($subjectOpts as $sjid => $sjname): ?>
@@ -305,7 +309,7 @@ require __DIR__ . '/../includes/header.php';
                     </select>
                 </div>
                 <div class="col-md-3">
-                    <label class="form-label small fw-semibold">Lesson Title *</label>
+                    <label class="form-label">Lesson Title *</label>
                     <input type="text" name="lesson_title" class="form-control" placeholder="e.g. Adding Integers" value="<?= e(fv('lesson_title')) ?>" required>
                 </div>
             </div>
@@ -314,9 +318,9 @@ require __DIR__ . '/../includes/header.php';
 
     <!-- Timetable slot -->
     <div class="card mb-3" id="ttPanelCard"<?= $ttByDay ? '' : ' style="display:none;"' ?>>
-        <div class="card-header bg-white fw-semibold">
-            <i class="fas fa-calendar-week me-2 text-primary"></i>Timetable Slot
-            <span class="text-muted small fw-normal">— click a period to auto-fill class, section &amp; subject</span>
+        <div class="card-header">
+            <span><span class="head-ico soft-info"><i class="fas fa-calendar-week"></i></span>Timetable Slot</span>
+            <span class="text-muted small fw-normal">Click a period to auto-fill class, section &amp; subject</span>
         </div>
         <div class="card-body">
             <div class="small text-muted mb-2" id="ttDayLabel"></div>
@@ -326,61 +330,60 @@ require __DIR__ . '/../includes/header.php';
 
     <!-- Plan content -->
     <div class="card mb-3">
-        <div class="card-header bg-white fw-semibold"><i class="fas fa-list-check me-2 text-primary"></i>Lesson Plan</div>
+        <div class="card-header"><span><span class="head-ico soft-primary"><i class="fas fa-list-check"></i></span>Lesson Plan</span></div>
         <div class="card-body">
             <div class="mb-3">
-                <label class="form-label small fw-semibold">Study Materials Used</label>
+                <label class="form-label">Study Materials Used</label>
                 <textarea name="study_material" class="form-control" rows="2"><?= e(fv('study_material')) ?></textarea>
             </div>
             <div class="mb-3">
-                <label class="form-label small fw-semibold">Learning Objectives</label>
+                <label class="form-label">Learning Objectives</label>
                 <textarea name="learning_objectives" class="form-control" rows="2"><?= e(fv('learning_objectives')) ?></textarea>
             </div>
             <div class="mb-3">
-                <label class="form-label small fw-semibold">Teaching Methodology</label>
+                <label class="form-label">Teaching Methodology</label>
                 <textarea name="teaching_method" class="form-control" rows="2"><?= e(fv('teaching_method')) ?></textarea>
             </div>
             <div class="row g-3 mb-3">
                 <div class="col-md-6">
-                    <label class="form-label small fw-semibold">Teaching Activities</label>
+                    <label class="form-label">Teaching Activities</label>
                     <textarea name="teaching_activity" class="form-control" rows="3"><?= e(fv('teaching_activity')) ?></textarea>
                 </div>
                 <div class="col-md-6">
-                    <label class="form-label small fw-semibold">Student Activities</label>
+                    <label class="form-label">Student Activities</label>
                     <textarea name="student_activity" class="form-control" rows="3"><?= e(fv('student_activity')) ?></textarea>
                 </div>
             </div>
             <div class="row g-3 mb-3">
                 <div class="col-md-6">
-                    <label class="form-label small fw-semibold">Assessment Method</label>
+                    <label class="form-label">Assessment Method</label>
                     <textarea name="assessment" class="form-control" rows="2"><?= e(fv('assessment')) ?></textarea>
                 </div>
                 <div class="col-md-6">
-                    <label class="form-label small fw-semibold">Homework</label>
+                    <label class="form-label">Homework</label>
                     <textarea name="homework" class="form-control" rows="2"><?= e(fv('homework')) ?></textarea>
                 </div>
             </div>
             <div class="row g-3">
                 <div class="col-md-6">
-                    <label class="form-label small fw-semibold">Remarks</label>
+                    <label class="form-label">Remarks</label>
                     <textarea name="remarks" class="form-control" rows="2"><?= e(fv('remarks')) ?></textarea>
                 </div>
                 <div class="col-md-6">
-                    <label class="form-label small fw-semibold">Next Lesson Plan</label>
+                    <label class="form-label">Next Lesson Plan</label>
                     <textarea name="next_lesson_plan" class="form-control" rows="2"><?= e(fv('next_lesson_plan')) ?></textarea>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="d-flex gap-2">
+    <div class="form-actions">
+        <a href="<?= url('/workbooks/index.php') ?>" class="btn btn-light">Cancel</a>
         <?php if ($isAdminEdit): ?>
-            <button type="submit" class="btn btn-primary"><i class="fas fa-save me-2"></i>Update Lesson Plan</button>
-            <a href="<?= url('/workbooks/index.php') ?>" class="btn btn-light">Cancel</a>
+            <button type="submit" class="btn btn-primary"><i class="fas fa-floppy-disk me-2"></i>Update lesson plan</button>
         <?php else: ?>
-            <button type="submit" name="action" value="save_draft" class="btn btn-secondary"><i class="fas fa-file-circle-check me-2"></i>Save as Draft</button>
-            <button type="submit" name="action" value="submit" class="btn btn-primary" data-confirm="Submit this lesson plan for admin approval?"><i class="fas fa-paper-plane me-2"></i>Submit for Approval</button>
-            <a href="<?= url('/workbooks/index.php') ?>" class="btn btn-light">Cancel</a>
+            <button type="submit" name="action" value="save_draft" class="btn btn-light"><i class="fas fa-file-circle-check me-2"></i>Save as draft</button>
+            <button type="submit" name="action" value="submit" class="btn btn-primary" data-confirm="Submit this lesson plan for admin approval?"><i class="fas fa-paper-plane me-2"></i>Submit for approval</button>
         <?php endif; ?>
     </div>
 </form>

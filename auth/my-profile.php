@@ -63,7 +63,7 @@ require __DIR__ . '/../includes/header.php';
                     <?php if (!empty($me['photo'])): ?>
                         <img src="<?= e(url('/uploads/photos/' . rawurlencode($me['photo']))) ?>" class="rounded-circle" width="64" height="64" style="object-fit:cover;" alt="">
                     <?php else: ?>
-                        <span class="avatar d-inline-flex align-items-center justify-content-center rounded-circle bg-primary text-white" style="width:64px;height:64px;"><i class="fas fa-user"></i></span>
+                        <span class="d-inline-flex align-items-center justify-content-center rounded-circle text-white" style="width:64px;height:64px;background:var(--brand-gradient);"><i class="fas fa-user fa-lg"></i></span>
                     <?php endif; ?>
                     <div>
                         <h5 class="mb-0"><?= e($me['name']) ?></h5>
@@ -75,17 +75,17 @@ require __DIR__ . '/../includes/header.php';
                 <form method="post" enctype="multipart/form-data" class="mb-0">
                     <?= csrf_field() ?>
                     <div class="mb-4">
-                        <label class="form-label small fw-semibold">Profile Photo</label>
+                        <label class="form-label">Profile Photo</label>
                         <input type="file" name="photo" class="form-control" accept="image/*">
                         <div class="form-text">Shown next to your name. Leave empty to keep the current photo.</div>
                     </div>
 
                     <?php if ($isTeacher): ?>
                         <hr>
-                        <h6 class="fw-semibold mb-2"><i class="fas fa-pen-nib me-2 text-primary"></i>Your Signature</h6>
+                        <h6 class="fw-semibold mb-2 d-flex align-items-center gap-2"><span class="head-ico soft-primary"><i class="fas fa-pen-nib"></i></span>Your Signature</h6>
                         <?php if ($teacher && $teacher['signature']): ?>
                             <div class="mb-2">
-                                <img src="<?= e(url('/uploads/photos/' . rawurlencode($teacher['signature']))) ?>" style="max-height:72px; background:#f2f4f8; border:1px solid #e3e8ef; border-radius:.4rem;" alt="Your signature">
+                                <img src="<?= e(url('/uploads/photos/' . rawurlencode($teacher['signature']))) ?>" style="max-height:72px; background:var(--surface-2); border:1px solid var(--border); border-radius:.5rem; padding:.25rem;" alt="Your signature">
                             </div>
                         <?php endif; ?>
                         <div class="mb-4">
@@ -94,7 +94,7 @@ require __DIR__ . '/../includes/header.php';
                         </div>
                     <?php endif; ?>
 
-                    <button type="submit" class="btn btn-primary"><i class="fas fa-save me-2"></i>Save Profile</button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-floppy-disk me-2"></i>Save profile</button>
                 </form>
             </div>
         </div>

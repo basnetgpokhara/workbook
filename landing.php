@@ -153,61 +153,129 @@ $faqs = [
     <link rel="stylesheet" href="<?= url('/assets/mdb/css/mdb.min.css') ?>">
     <link rel="stylesheet" href="<?= url('/assets/fontawesome/css/all.min.css') ?>">
     <link rel="stylesheet" href="<?= url('/assets/css/nepali-datepicker.css') ?>">
+    <link rel="stylesheet" href="<?= url('/assets/css/app.css') ?>">
     <style>
-        :root { --brand:#1266f1; }
+        /* ---- Landing page look & feel (layered on assets/css/app.css) ---- */
+        :root { --brand:#3b71ca; }
         html { scroll-behavior:smooth; }
-        body { font-family:"Segoe UI", Roboto, -apple-system, Arial, sans-serif; color:#4b5563; }
-        .section-anchor { scroll-margin-top:84px; }
+        body { background:#fff; color:#4b5563; }
+        .section-anchor { scroll-margin-top:88px; }
+        section { position:relative; }
 
         /* Top bar */
         .topbar{ background:#0d1523; color:#cbd5e1; font-size:.8rem; }
+        .topbar a{ color:#cbd5e1; }
+        .topbar a:hover{ color:#8ab4ff; }
 
         /* Navbar */
-        .navbar-landing{ background:rgba(255,255,255,.96); backdrop-filter:blur(6px); }
-        .navbar-landing .nav-link{ font-weight:600; color:#334155; }
+        .navbar-landing{
+            background:rgba(255,255,255,.88); backdrop-filter:saturate(180%) blur(14px);
+            -webkit-backdrop-filter:saturate(180%) blur(14px);
+            border-bottom:1px solid rgba(16,24,40,.07); box-shadow:none !important;
+        }
+        .navbar-landing .nav-link{ font-weight:600; color:#334155; font-size:.92rem; position:relative; }
         .navbar-landing .nav-link:hover{ color:var(--brand); }
+        .navbar-landing .nav-link::after{
+            content:""; position:absolute; left:.5rem; right:.5rem; bottom:.15rem; height:2px;
+            border-radius:2px; background:var(--brand-gradient); transform:scaleX(0);
+            transition:transform .2s var(--ease); transform-origin:left;
+        }
+        .navbar-landing .nav-link:hover::after{ transform:scaleX(1); }
 
         /* Hero slides */
-        .hero-slide{ min-height:620px; height:calc(100vh - 0px); display:flex; align-items:center; position:relative; overflow:hidden; }
-        .hero-slide::before{ content:''; position:absolute; inset:0; background:radial-gradient(circle at 15% 20%, rgba(255,255,255,.14), transparent 42%), radial-gradient(circle at 85% 80%, rgba(255,255,255,.10), transparent 40%); }
+        .hero-slide{
+            min-height:640px; display:flex; align-items:center; position:relative; overflow:hidden;
+        }
+        .hero-slide::before{
+            content:''; position:absolute; inset:0;
+            background:
+                radial-gradient(900px 520px at 12% 18%, rgba(255,255,255,.20), transparent 55%),
+                radial-gradient(760px 480px at 88% 82%, rgba(255,255,255,.13), transparent 55%);
+        }
+        .hero-slide::after{
+            content:''; position:absolute; inset:auto 0 0 0; height:140px;
+            background:linear-gradient(to bottom, transparent, rgba(255,255,255,.10));
+        }
         .hero-slide > .container{ position:relative; z-index:2; }
-        .hero-eyebrow{ letter-spacing:.28em; text-transform:uppercase; font-size:.78rem; font-weight:700; }
-        .hero-title{ font-weight:800; letter-spacing:-.02em; }
+        .hero-eyebrow{
+            display:inline-flex; align-items:center; gap:.5rem;
+            letter-spacing:.18em; text-transform:uppercase; font-size:.72rem; font-weight:700;
+            background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.22);
+            padding:.45rem .9rem; border-radius:999px; backdrop-filter:blur(8px);
+        }
+        .hero-title{ font-weight:800; letter-spacing:-.035em; line-height:1.08; }
         .hero-title .accent{ color:#ffe08a; }
-        .hero-lead{ color:#e8eef7; max-width:620px; }
-
-        .floating-stats{ display:flex; gap:1rem; flex-wrap:wrap; }
-        .stat-chip{ background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22); backdrop-filter:blur(8px); }
+        .hero-lead{ color:rgba(232,238,247,.88); max-width:620px; font-size:1.06rem; }
+        .hero-stats{ display:flex; gap:.75rem; flex-wrap:wrap; }
+        .stat-chip{
+            background:rgba(255,255,255,.12) !important; color:#fff !important;
+            border:1px solid rgba(255,255,255,.22); backdrop-filter:blur(8px);
+            font-weight:600; font-size:.85rem;
+        }
+        .carousel-indicators [data-mdb-slide-to]{ width:26px; height:4px; border-radius:4px; }
 
         /* Section helpers */
-        .eyebrow{ letter-spacing:.22em; text-transform:uppercase; font-size:.76rem; font-weight:700; }
-        .display-5{ font-weight:800; letter-spacing:-.02em; color:#0f172a; }
-        .feature-card{ border:1px solid #eef2f7; border-radius:1rem; padding:1.5rem; height:100%;
-            transition:transform .25s, box-shadow .25s; background:#fff; }
-        .feature-card:hover{ transform:translateY(-5px); box-shadow:0 1rem 2rem rgba(18,102,241,.12); }
-        .feature-card .ico{ width:56px; height:56px; border-radius:1rem; display:flex; align-items:center; justify-content:center; font-size:1.35rem; }
-        .display-card{ border-radius:1.25rem; color:#fff; padding:2.5rem; height:100%;
-            background:linear-gradient(135deg,#1266f1,#3aa2ff); position:relative; overflow:hidden; }
-        .display-card::after{ content:''; position:absolute; width:220px; height:220px; border-radius:50%; background:rgba(255,255,255,.12); top:-60px; right:-60px; }
-        .display-card.green{ background:linear-gradient(135deg,#115e41,#2fb379); }
-        .display-card.dark{ background:linear-gradient(135deg,#0f172a,#1e3a5f); }
+        .eyebrow{
+            display:inline-block; letter-spacing:.16em; text-transform:uppercase;
+            font-size:.72rem; font-weight:700; color:var(--brand-500);
+            background:var(--brand-50); padding:.35rem .8rem; border-radius:999px;
+        }
+        .display-5, .display-4{ font-weight:800; letter-spacing:-.03em; color:#0f172a; }
+        h2, h3, h4, h5 { color:#0f172a; }
+
+        .feature-card{
+            border:1px solid #eef2f7; border-radius:1.1rem; padding:1.6rem; height:100%;
+            background:#fff; transition:transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s var(--ease);
+        }
+        .feature-card:hover{ transform:translateY(-5px); box-shadow:0 1.25rem 2.5rem -1rem rgba(18,102,241,.28); border-color:#dbe7ff; }
+        .feature-card .ico{
+            width:54px; height:54px; border-radius:1rem; display:flex; align-items:center;
+            justify-content:center; font-size:1.3rem; margin-bottom:1rem;
+        }
+        .display-card{
+            border-radius:1.35rem; color:#fff; padding:2.5rem; height:100%;
+            background:linear-gradient(135deg,#3b71ca,#5b9dff); position:relative; overflow:hidden;
+            box-shadow:0 1.5rem 3rem -1.25rem rgba(18,102,241,.55);
+        }
+        .display-card::after{ content:''; position:absolute; width:240px; height:240px; border-radius:50%; background:rgba(255,255,255,.12); top:-70px; right:-70px; }
+        .display-card.green{ background:linear-gradient(135deg,#0f7a54,#2fb379); box-shadow:0 1.5rem 3rem -1.25rem rgba(20,164,77,.5); }
+        .display-card.dark{ background:linear-gradient(135deg,#111c31,#1e3a5f); box-shadow:0 1.5rem 3rem -1.25rem rgba(16,24,40,.5); }
         .display-card i.big, .display-card i.big-icon{ font-size:4rem; opacity:.9; }
+        .display-card h4, .display-card h5 { color:#fff; }
 
-        .counter-num{ background:linear-gradient(135deg,#fff, #bfd8ff); -webkit-background-clip:text; background-clip:text; color:transparent; font-weight:800; }
-        .check-list li{ display:flex; gap:.65rem; margin-bottom:.9rem; align-items:flex-start; }
-        .check-list i{ margin-top:.2rem; }
-        .contact-card{ border:1px solid #eef2f7; border-radius:1rem; padding:1.4rem; height:100%; text-align:center; }
-        .contact-card .ico{ width:54px;height:54px;border-radius:.9rem; display:flex;align-items:center;justify-content:center;font-size:1.25rem;margin:0 auto .8rem; }
+        .counter-num{
+            background:linear-gradient(135deg,#fff,#bfd8ff); -webkit-background-clip:text;
+            background-clip:text; color:transparent; font-weight:800; letter-spacing:-.03em;
+        }
+        .check-list li{ display:flex; gap:.7rem; margin-bottom:.9rem; align-items:flex-start; }
+        .check-list i{ margin-top:.22rem; }
+        .contact-card{
+            border:1px solid #eef2f7; border-radius:1.1rem; padding:1.6rem; height:100%; text-align:center;
+            background:#fff; transition:transform .22s var(--ease), box-shadow .22s var(--ease);
+        }
+        .contact-card:hover{ transform:translateY(-4px); box-shadow:0 1rem 2rem -.75rem rgba(16,24,40,.18); }
+        .contact-card .ico{
+            width:54px; height:54px; border-radius:1rem; display:flex; align-items:center;
+            justify-content:center; font-size:1.25rem; margin:0 auto .9rem;
+        }
 
-        .accordion-button{ font-weight:700; color:#0f172a; }
-        .accordion-button:not(.collapsed){ background:#edf3ff; color:#1266f1; }
+        .accordion-item{ border:1px solid #eef2f7 !important; border-radius:.9rem !important; margin-bottom:.6rem; overflow:hidden; }
+        .accordion-button{ font-weight:700; color:#0f172a; font-size:.95rem; }
+        .accordion-button:not(.collapsed){ background:var(--brand-50); color:var(--brand-600); box-shadow:none; }
+        .accordion-button:focus{ box-shadow:none; }
+
+        .table thead th{ background:#f8fafc; }
 
         footer{ background:#0d1523; color:#94a3b8; }
-        footer h6{ color:#fff; font-weight:700; }
-        footer a{ color:#94a3b8; text-decoration:none; }
+        footer h6{ color:#fff; font-weight:700; letter-spacing:.02em; }
+        footer a{ color:#94a3b8; text-decoration:none; transition:color .15s var(--ease); }
         footer a:hover{ color:#8ab4ff; }
 
-        @media (max-width:767px){ .hero-slide{ min-height:520px; text-align:center; } .hero-stats{ justify-content:center; } }
+        @media (max-width:767px){
+            .hero-slide{ min-height:540px; text-align:center; }
+            .hero-stats{ justify-content:center; }
+            .hero-title{ font-size:2.15rem; }
+        }
     </style>
 </head>
 <body>
@@ -345,7 +413,7 @@ $faqs = [
                 <p class="lead text-secondary"><?= e($homeAboutSub) ?></p>
                 <div class="row g-3 mt-2">
                     <div class="col-sm-6">
-                        <div class="feature-card"><span class="ico bg-primary bg-opacity-10 text-primary mb-3"><i class="fa-solid fa-book-open"></i></span><h6 class="fw-bold">Daily Workbooks</h6><p class="small text-muted mb-0 mb-2">Structured, approvable lesson plans.</p></div>
+                        <div class="feature-card"><span class="ico soft-primary mb-3"><i class="fa-solid fa-book-open"></i></span><h6 class="fw-bold">Daily Workbooks</h6><p class="small text-muted mb-0 mb-2">Structured, approvable lesson plans.</p></div>
                     </div>
                     <div class="col-sm-6">
                         <div class="feature-card"><span class="ico bg-success bg-opacity-10 text-success mb-3"><i class="fa-solid fa-file-lines"></i></span><h6 class="fw-bold">Worksheet Library</h6><p class="small text-muted mb-0 mb-2">Searchable, approved papers.</p></div>
@@ -435,7 +503,7 @@ $faqs = [
             <div class="col-md-4">
                 <div class="card border-0 shadow-lg h-100" style="border-radius:1rem;">
                     <div class="card-body text-center p-3">
-                        <span class="d-inline-flex align-items-center justify-content-center rounded-3 bg-primary bg-opacity-10 text-primary mb-2" style="width:44px;height:44px;font-size:1.1rem;"><i class="fa-solid fa-chalkboard-user"></i></span>
+                        <span class="d-inline-flex align-items-center justify-content-center rounded-3 soft-primary mb-2" style="width:44px;height:44px;font-size:1.1rem;"><i class="fa-solid fa-chalkboard-user"></i></span>
                         <div class="fs-3 fw-bold counter" data-target="<?= (int)$activeTeachers ?>">0</div>
                         <div class="fw-bold text-uppercase small" style="letter-spacing:.08em;color:#1e3a6f;">Teachers</div>
                         <div class="text-muted small"><?= (int)$activeTeachers ?> active</div>
@@ -501,7 +569,7 @@ $faqs = [
             <h2 class="display-4 mt-2">Get in touch</h2>
         </div>
         <div class="row mb-4 g-3">
-            <div class="col-md-4"><div class="contact-card"><span class="ico bg-primary bg-opacity-10 text-primary"><i class="fa-solid fa-location-dot"></i></span><h6 class="fw-bold">Address</h6><p class="text-muted small mb-0"><?= e($schoolAddr) ?></p></div></div>
+            <div class="col-md-4"><div class="contact-card"><span class="ico soft-primary"><i class="fa-solid fa-location-dot"></i></span><h6 class="fw-bold">Address</h6><p class="text-muted small mb-0"><?= e($schoolAddr) ?></p></div></div>
             <div class="col-md-4"><div class="contact-card"><span class="ico bg-success bg-opacity-10 text-success"><i class="fa-solid fa-phone"></i></span><h6 class="fw-bold">Phone</h6><p class="text-muted small mb-0"><?= e($schoolPhone) ?></p></div></div>
             <div class="col-md-4"><div class="contact-card"><span class="ico bg-warning bg-opacity-10 text-warning"><i class="fa-solid fa-envelope"></i></span><h6 class="fw-bold">Email</h6><p class="text-muted small mb-0"><?= e($schoolEmail) ?></p></div></div>
         </div>
@@ -580,18 +648,18 @@ $faqs = [
                     <div class="card-body py-2">
                         <div class="row g-2 align-items-end">
                             <div class="col-md-5">
-                                <label class="form-label small mb-1">Search</label>
+                                <label class="form-label">Search</label>
                                 <input type="text" class="form-control form-control-sm" data-text-filter placeholder="Name or email...">
                             </div>
                             <div class="col-md-3">
-                                <label class="form-label small mb-1">Department</label>
+                                <label class="form-label">Department</label>
                                 <select class="form-select form-select-sm" data-filter="data-dept">
                                     <option value="">All</option>
                                     <?php foreach ($tDepts as $d): ?><option value="<?= e($d) ?>"><?= e($d) ?></option><?php endforeach; ?>
                                 </select>
                             </div>
                             <div class="col-md-2">
-                                <label class="form-label small mb-1">Status</label>
+                                <label class="form-label">Status</label>
                                 <select class="form-select form-select-sm" data-filter="data-status">
                                     <option value="">All</option>
                                     <?php foreach ($tStatuses as $st): ?><option value="<?= e($st) ?>"><?= e(ucfirst($st)) ?></option><?php endforeach; ?>
@@ -610,7 +678,7 @@ $faqs = [
                         </thead>
                         <tbody>
                             <?php if (!$liveTeachers): ?>
-                                <tr><td colspan="6" class="text-center text-muted py-4">No teachers in the database yet.</td></tr>
+                                <tr><td colspan="6"><div class="empty-state"><i class="fas fa-inbox"></i><p>No teachers in the database yet.</p></div></td></tr>
                             <?php else: ?>
                                 <?php foreach ($liveTeachers as $i => $t): ?>
                                     <tr class="live-row" data-name="<?= e(strtolower($t['name'])) ?>" data-email="<?= e(strtolower($t['email'])) ?>" data-dept="<?= e($t['dept']) ?>" data-status="<?= e($t['status']) ?>">
@@ -644,32 +712,32 @@ $faqs = [
                     <div class="card-body py-2">
                         <div class="row g-2 align-items-end">
                             <div class="col-md-4">
-                                <label class="form-label small mb-1">Search</label>
+                                <label class="form-label">Search</label>
                                 <input type="text" class="form-control form-control-sm" data-text-filter placeholder="Lesson title or teacher...">
                             </div>
                             <div class="col-md-2">
-                                <label class="form-label small mb-1">Teacher</label>
+                                <label class="form-label">Teacher</label>
                                 <select class="form-select form-select-sm" data-filter="data-teacher">
                                     <option value="">All</option>
                                     <?php foreach ($wbTeachers as $t): ?><option value="<?= e($t) ?>"><?= e($t) ?></option><?php endforeach; ?>
                                 </select>
                             </div>
                             <div class="col-md-2">
-                                <label class="form-label small mb-1">Class</label>
+                                <label class="form-label">Class</label>
                                 <select class="form-select form-select-sm" data-filter="data-class">
                                     <option value="">All</option>
                                     <?php foreach ($wbClasses as $c): ?><option value="<?= e($c) ?>"><?= e($c) ?></option><?php endforeach; ?>
                                 </select>
                             </div>
                             <div class="col-md-2">
-                                <label class="form-label small mb-1">Subject</label>
+                                <label class="form-label">Subject</label>
                                 <select class="form-select form-select-sm" data-filter="data-subject">
                                     <option value="">All</option>
                                     <?php foreach ($wbSubjects as $s): ?><option value="<?= e($s) ?>"><?= e($s) ?></option><?php endforeach; ?>
                                 </select>
                             </div>
                             <div class="col-md-2">
-                                <label class="form-label small mb-1">Status</label>
+                                <label class="form-label">Status</label>
                                 <select class="form-select form-select-sm" data-filter="data-status">
                                     <option value="">All</option>
                                     <?php foreach ($wbStatuses as $st): ?><option value="<?= e($st) ?>"><?= e(ucfirst($st)) ?></option><?php endforeach; ?>
@@ -678,7 +746,7 @@ $faqs = [
                         </div>
                         <div class="row g-2 align-items-end mt-2">
                             <div class="col-6 col-md-2">
-                                <label class="form-label small mb-1">From Date (BS)</label>
+                                <label class="form-label">From Date (BS)</label>
                                 <div class="nepali-date">
                                     <div class="input-group">
                                         <input type="text" class="form-control form-control-sm ndp-display" readonly placeholder="Select BS date" autocomplete="off">
@@ -688,7 +756,7 @@ $faqs = [
                                 </div>
                             </div>
                             <div class="col-6 col-md-2">
-                                <label class="form-label small mb-1">To Date (BS)</label>
+                                <label class="form-label">To Date (BS)</label>
                                 <div class="nepali-date">
                                     <div class="input-group">
                                         <input type="text" class="form-control form-control-sm ndp-display" readonly placeholder="Select BS date" autocomplete="off">
@@ -710,7 +778,7 @@ $faqs = [
                         </thead>
                         <tbody>
                             <?php if (!$liveWorkbooks): ?>
-                                <tr><td colspan="7" class="text-center text-muted py-4">No workbooks in the database yet.</td></tr>
+                                <tr><td colspan="7"><div class="empty-state"><i class="fas fa-inbox"></i><p>No workbooks in the database yet.</p></div></td></tr>
                             <?php else: ?>
                                 <?php foreach ($liveWorkbooks as $i => $w): ?>
                                     <tr class="live-row" data-title="<?= e(strtolower($w['lesson_title'] . ' ' . ($w['topic'] ?? ''))) ?>" data-teacher="<?= e($w['teacher_name']) ?>" data-class="<?= e($w['class_name']) ?>" data-subject="<?= e($w['subject_name']) ?>" data-status="<?= e($w['status']) ?>" data-date="<?= e($w['lesson_date']) ?>">
@@ -745,32 +813,32 @@ $faqs = [
                     <div class="card-body py-2">
                         <div class="row g-2 align-items-end">
                             <div class="col-md-4">
-                                <label class="form-label small mb-1">Search</label>
+                                <label class="form-label">Search</label>
                                 <input type="text" class="form-control form-control-sm" data-text-filter placeholder="Title or teacher...">
                             </div>
                             <div class="col-md-2">
-                                <label class="form-label small mb-1">Teacher</label>
+                                <label class="form-label">Teacher</label>
                                 <select class="form-select form-select-sm" data-filter="data-teacher">
                                     <option value="">All</option>
                                     <?php foreach ($wsTeachers as $t): ?><option value="<?= e($t) ?>"><?= e($t) ?></option><?php endforeach; ?>
                                 </select>
                             </div>
                             <div class="col-md-2">
-                                <label class="form-label small mb-1">Class</label>
+                                <label class="form-label">Class</label>
                                 <select class="form-select form-select-sm" data-filter="data-class">
                                     <option value="">All</option>
                                     <?php foreach ($wsClasses as $c): ?><option value="<?= e($c) ?>"><?= e($c) ?></option><?php endforeach; ?>
                                 </select>
                             </div>
                             <div class="col-md-2">
-                                <label class="form-label small mb-1">Subject</label>
+                                <label class="form-label">Subject</label>
                                 <select class="form-select form-select-sm" data-filter="data-subject">
                                     <option value="">All</option>
                                     <?php foreach ($wsSubjects as $s): ?><option value="<?= e($s) ?>"><?= e($s) ?></option><?php endforeach; ?>
                                 </select>
                             </div>
                             <div class="col-md-2">
-                                <label class="form-label small mb-1">Category</label>
+                                <label class="form-label">Category</label>
                                 <select class="form-select form-select-sm" data-filter="data-category">
                                     <option value="">All</option>
                                     <?php foreach ($wsCategories as $c): ?><option value="<?= e($c) ?>"><?= e(category_label($c)) ?></option><?php endforeach; ?>
@@ -779,7 +847,7 @@ $faqs = [
                         </div>
                         <div class="row g-2 mt-0">
                             <div class="col-md-2">
-                                <label class="form-label small mb-1">Status</label>
+                                <label class="form-label">Status</label>
                                 <select class="form-select form-select-sm" data-filter="data-status">
                                     <option value="">All</option>
                                     <?php foreach ($wsStatuses as $st): ?><option value="<?= e($st) ?>"><?= e(ucfirst($st)) ?></option><?php endforeach; ?>
@@ -798,7 +866,7 @@ $faqs = [
                         </thead>
                         <tbody>
                             <?php if (!$liveWorksheets): ?>
-                                <tr><td colspan="9" class="text-center text-muted py-4">No worksheets in the database yet.</td></tr>
+                                <tr><td colspan="9"><div class="empty-state"><i class="fas fa-inbox"></i><p>No worksheets in the database yet.</p></div></td></tr>
                             <?php else: ?>
                                 <?php foreach ($liveWorksheets as $i => $ws): ?>
                                     <tr class="live-row" data-title="<?= e(strtolower($ws['worksheet_title'] . ' ' . ($ws['topic'] ?? ''))) ?>" data-teacher="<?= e($ws['teacher_name']) ?>" data-class="<?= e($ws['class_name']) ?>" data-subject="<?= e($ws['subject_name']) ?>" data-category="<?= e($ws['category']) ?>" data-status="<?= e($ws['status']) ?>">
@@ -807,7 +875,7 @@ $faqs = [
                                         <td><?= e($ws['teacher_name']) ?></td>
                                         <td><?= e($ws['class_name'] . '-' . $ws['section_name']) ?></td>
                                         <td><?= e($ws['subject_name']) ?></td>
-                                        <td><span class="badge bg-light text-dark border"><?= e(category_label($ws['category'])) ?></span></td>
+                                        <td><span class="badge soft-muted"><?= e(category_label($ws['category'])) ?></span></td>
                                         <td><i class="fa-solid fa-download me-1 text-muted"></i><?= (int)$ws['downloads_count'] ?></td>
                                         <td><?= status_badge($ws['status']) ?></td>
                                         <td class="text-end fc-nowrap">

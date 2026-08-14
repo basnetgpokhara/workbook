@@ -115,29 +115,29 @@ require __DIR__ . '/../includes/header.php';
 <div class="row g-4">
     <div class="col-lg-4">
         <div class="card">
-            <div class="card-header bg-white fw-semibold"><i class="fas fa-plus me-2 text-primary"></i>Create User Account</div>
+            <div class="card-header"><span><span class="head-ico soft-primary"><i class="fas fa-plus"></i></span>Create User Account</span></div>
             <div class="card-body">
                 <form method="post">
                     <?= csrf_field() ?>
                     <input type="hidden" name="action" value="create">
                     <div class="mb-3">
-                        <label class="form-label small fw-semibold">Full Name *</label>
+                        <label class="form-label">Full Name *</label>
                         <input type="text" name="name" class="form-control" required>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label small fw-semibold">Email *</label>
+                        <label class="form-label">Email *</label>
                         <input type="email" name="email" class="form-control" required>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label small fw-semibold">Phone</label>
+                        <label class="form-label">Phone</label>
                         <input type="text" name="phone" class="form-control">
                     </div>
                     <div class="mb-3">
-                        <label class="form-label small fw-semibold">Password *</label>
+                        <label class="form-label">Password *</label>
                         <input type="password" name="password" class="form-control" required minlength="6">
                     </div>
                     <div class="mb-3">
-                        <label class="form-label small fw-semibold">Role *</label>
+                        <label class="form-label">Role *</label>
                         <select name="role" class="form-select" required>
                             <option value="">-- Select Role --</option>
                             <?php foreach ($roles as $r): ?>
@@ -146,7 +146,7 @@ require __DIR__ . '/../includes/header.php';
                         </select>
                     </div>
                     <div class="mb-4">
-                        <label class="form-label small fw-semibold">Status</label>
+                        <label class="form-label">Status</label>
                         <select name="status" class="form-select">
                             <option value="active">Active</option>
                             <option value="inactive">Inactive</option>
@@ -160,7 +160,7 @@ require __DIR__ . '/../includes/header.php';
 
     <div class="col-lg-8">
         <div class="card">
-            <div class="card-header bg-white fw-semibold"><i class="fas fa-users me-2 text-primary"></i>All Users (<?= count($list) ?>)</div>
+            <div class="card-header"><span><span class="head-ico soft-primary"><i class="fas fa-users"></i></span>All Users (<?= count($list) ?>)</span></div>
             <div class="card-body p-0">
                 <div class="table-responsive">
                     <table class="table table-hover align-middle mb-0">
@@ -172,7 +172,7 @@ require __DIR__ . '/../includes/header.php';
                                         <div class="fw-semibold"><?= e($u['name']) ?> <?= (int)$u['id'] === (int)$me['id'] ? '<span class="badge bg-primary ms-1">You</span>' : '' ?></div>
                                         <div class="text-muted small"><?= e($u['email']) ?></div>
                                     </td>
-                                    <td><span class="badge bg-light text-dark border"><?= e($u['role_name']) ?></span></td>
+                                    <td><span class="badge soft-muted"><?= e($u['role_name']) ?></span></td>
                                     <td><?= status_badge($u['status']) ?></td>
                                     <td class="text-end fc-nowrap">
                                         <button type="button" class="btn btn-sm btn-outline-warning" data-mdb-toggle="modal"
@@ -213,7 +213,7 @@ require __DIR__ . '/../includes/header.php';
                     <button type="button" class="btn-close" data-mdb-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <label class="form-label small fw-semibold">New Password *</label>
+                    <label class="form-label">New Password *</label>
                     <input type="password" name="password" class="form-control" required minlength="6" placeholder="Min 6 characters">
                 </div>
                 <div class="modal-footer">

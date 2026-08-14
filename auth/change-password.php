@@ -64,15 +64,15 @@ require __DIR__ . '/../includes/header.php';
                 <form method="post" class="mb-0">
                     <?= csrf_field() ?>
                     <div class="mb-3">
-                        <label class="form-label small fw-semibold">Current Password</label>
+                        <label class="form-label">Current Password</label>
                         <input type="password" name="current_password" class="form-control" required>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label small fw-semibold">New Password</label>
+                        <label class="form-label">New Password</label>
                         <input type="password" name="new_password" class="form-control" required minlength="6">
                     </div>
                     <div class="mb-4">
-                        <label class="form-label small fw-semibold">Confirm New Password</label>
+                        <label class="form-label">Confirm New Password</label>
                         <input type="password" name="confirm_password" class="form-control" required minlength="6">
                     </div>
                     <button type="submit" class="btn btn-primary"><i class="fas fa-key me-2"></i>Update Password</button>

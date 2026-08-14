@@ -92,14 +92,14 @@ require __DIR__ . '/../includes/header.php';
 
     <div class="col-lg-8">
         <div class="card">
-            <div class="card-header bg-white fw-semibold"><i class="fas fa-user-tag me-2 text-primary"></i>Assigned Classes, Sections &amp; Subjects</div>
+            <div class="card-header"><span><span class="head-ico soft-primary"><i class="fas fa-user-tag"></i></span>Assigned Classes, Sections &amp; Subjects</span></div>
             <div class="card-body p-0">
                 <div class="table-responsive">
                     <table class="table table-hover align-middle mb-0">
                         <thead><tr><th>Academic Year</th><th>Class</th><th>Section</th><th>Subject</th><th>Status</th></tr></thead>
                         <tbody>
                             <?php if (!$assignments): ?>
-                                <tr><td colspan="5" class="text-center text-muted py-4">No assignments yet.</td></tr>
+                                <tr><td colspan="5"><div class="empty-state"><i class="fas fa-user-tag"></i><p>No assignments yet.</p></div></td></tr>
                             <?php else: ?>
                                 <?php foreach ($assignments as $a): ?>
                                     <tr>

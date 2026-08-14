@@ -285,22 +285,26 @@ if ($editing) {
 
 $page_title = $editing ? 'Edit Worksheet' : 'New Worksheet';
 $active = 'worksheets';
+$page_subtitle = $editing
+    ? 'Update the worksheet details or attachments.'
+    : 'Upload a practice sheet, homework or test for one of your classes.';
+$page_actions = '<a href="' . url('/worksheets/index.php') . '" class="btn btn-light"><i class="fas fa-arrow-left me-2"></i>Back to list</a>';
 require __DIR__ . '/../includes/header.php';
 ?>
-<form method="post" enctype="multipart/form-data">
+<form method="post" enctype="multipart/form-data" data-submit-once>
     <?= csrf_field() ?>
     <input type="hidden" name="action" value="save_draft">
 
     <div class="card mb-3">
-        <div class="card-header bg-white fw-semibold"><i class="fas fa-circle-info me-2 text-primary"></i>Worksheet Details</div>
+        <div class="card-header"><span><span class="head-ico soft-primary"><i class="fas fa-circle-info"></i></span>Worksheet Details</span></div>
         <div class="card-body">
             <div class="row g-3">
                 <div class="col-md-6">
-                    <label class="form-label small fw-semibold">Worksheet Title *</label>
+                    <label class="form-label">Worksheet Title *</label>
                     <input type="text" name="worksheet_title" class="form-control" placeholder="e.g. Integer Addition Practice" value="<?= e(wfv('worksheet_title')) ?>" required>
                 </div>
                 <div class="col-md-6">
-                    <label class="form-label small fw-semibold">Category</label>
+                    <label class="form-label">Category</label>
                     <select name="category" class="form-select">
                         <?php foreach ($cats as $c): ?>
                             <option value="<?= $c ?>" <?= wfv('category') === $c || ($c === 'practice' && !wfv('category')) ? 'selected' : '' ?>><?= e(category_label($c)) ?></option>
@@ -308,7 +312,7 @@ require __DIR__ . '/../includes/header.php';
                     </select>
                 </div>
                 <div class="col-md-3">
-                    <label class="form-label small fw-semibold">Class *</label>
+                    <label class="form-label">Class *</label>
                     <select name="class_id" class="form-select" required>
                         <option value="">-- Select --</option>
                         <?php foreach ($classOpts as $cid => $cname): ?>
@@ -317,7 +321,7 @@ require __DIR__ . '/../includes/header.php';
                     </select>
                 </div>
                 <div class="col-md-3">
-                    <label class="form-label small fw-semibold">Section *</label>
+                    <label class="form-label">Section *</label>
                     <select name="section_id" class="form-select" required>
                         <option value="">-- Select --</option>
                         <?php foreach ($sectionOpts as $sid => $sname): ?>
@@ -326,7 +330,7 @@ require __DIR__ . '/../includes/header.php';
                     </select>
                 </div>
                 <div class="col-md-3">
-                    <label class="form-label small fw-semibold">Subject *</label>
+                    <label class="form-label">Subject *</label>
                     <select name="subject_id" class="form-select" required>
                         <option value="">-- Select --</option>
                         <?php foreach ($subjectOpts as $sjid => $sjname): ?>
@@ -335,7 +339,7 @@ require __DIR__ . '/../includes/header.php';
                     </select>
                 </div>
                 <div class="col-md-3">
-                    <label class="form-label small fw-semibold">Difficulty</label>
+                    <label class="form-label">Difficulty</label>
                     <select name="difficulty" class="form-select">
                         <?php foreach (['easy'=>'Easy','medium'=>'Medium','hard'=>'Hard'] as $k=>$v): ?>
                             <option value="<?= $k ?>" <?= wfv('difficulty') === $k || (!$editing && $k === 'medium') ? 'selected' : '' ?>><?= $v ?></option>
@@ -343,23 +347,23 @@ require __DIR__ . '/../includes/header.php';
                     </select>
                 </div>
                 <div class="col-md-4">
-                    <label class="form-label small fw-semibold">Chapter</label>
+                    <label class="form-label">Chapter</label>
                     <input type="text" name="chapter" class="form-control" placeholder="e.g. Chapter 1: Integers" value="<?= e(wfv('chapter')) ?>">
                 </div>
                 <div class="col-md-4">
-                    <label class="form-label small fw-semibold">Topic</label>
+                    <label class="form-label">Topic</label>
                     <input type="text" name="topic" class="form-control" placeholder="e.g. Adding Integers" value="<?= e(wfv('topic')) ?>">
                 </div>
                 <div class="col-md-2">
-                    <label class="form-label small fw-semibold">Total Marks</label>
+                    <label class="form-label">Total Marks</label>
                     <input type="number" name="marks" class="form-control" min="0" value="<?= e(wfv('marks') ?: 0) ?>">
                 </div>
                 <div class="col-md-2">
-                    <label class="form-label small fw-semibold">Duration</label>
+                    <label class="form-label">Duration</label>
                     <input type="text" name="duration" class="form-control" placeholder="e.g. 30 minutes" value="<?= e(wfv('duration')) ?>">
                 </div>
                 <div class="col-md-4">
-                    <label class="form-label small fw-semibold">Worksheet Date *</label>
+                    <label class="form-label">Worksheet Date *</label>
                     <div class="nepali-date">
                         <div class="input-group">
                             <input type="text" class="form-control ndp-display" readonly placeholder="Select BS date" autocomplete="off">
@@ -370,7 +374,7 @@ require __DIR__ . '/../includes/header.php';
                     <input type="hidden" name="period_no" id="period_no" value="<?= e(wfv('period_no') ?: '') ?>">
                 </div>
                 <div class="col-md-4">
-                    <label class="form-label small fw-semibold">Expiry Date</label>
+                    <label class="form-label">Expiry Date</label>
                     <div class="nepali-date">
                         <div class="input-group">
                             <input type="text" class="form-control ndp-display" readonly placeholder="Select BS date" autocomplete="off">
@@ -385,7 +389,7 @@ require __DIR__ . '/../includes/header.php';
 
     <?php if ($ttByDay): ?>
         <div class="card mb-3" id="ttPanelCard">
-            <div class="card-header bg-white fw-semibold">
+            <div class="card-header">
                 <i class="fas fa-calendar-week me-2 text-primary"></i>Subjects for this Day
                 <span class="text-muted small fw-normal">— shows the classes/subjects on the Worksheet Date above; click a chip to set the subject</span>
             </div>
@@ -397,29 +401,29 @@ require __DIR__ . '/../includes/header.php';
     <?php endif; ?>
 
     <div class="card mb-3">
-        <div class="card-header bg-white fw-semibold"><i class="fas fa-align-left me-2 text-primary"></i>Content</div>
+        <div class="card-header"><span><span class="head-ico soft-primary"><i class="fas fa-align-left"></i></span>Content</span></div>
         <div class="card-body">
             <div class="mb-3">
-                <label class="form-label small fw-semibold">Description</label>
+                <label class="form-label">Description</label>
                 <textarea name="description" class="form-control" rows="3"><?= e(wfv('description')) ?></textarea>
             </div>
             <div class="mb-0">
-                <label class="form-label small fw-semibold">Instructions</label>
+                <label class="form-label">Instructions</label>
                 <textarea name="instructions" class="form-control" rows="3"><?= e(wfv('instructions')) ?></textarea>
             </div>
         </div>
     </div>
 
     <div class="card mb-3">
-        <div class="card-header bg-white fw-semibold"><i class="fas fa-paperclip me-2 text-primary"></i>Attachments</div>
+        <div class="card-header"><span><span class="head-ico soft-primary"><i class="fas fa-paperclip"></i></span>Attachments</span></div>
         <div class="card-body">
             <div class="mb-3">
-                <label class="form-label small fw-semibold">Worksheet File(s) (PDF, DOC, images, ZIP - max 10 MB each)</label>
+                <label class="form-label">Worksheet File(s) (PDF, DOC, images, ZIP - max 10 MB each)</label>
                 <input type="file" name="files[]" class="form-control" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.gif,.zip">
                 <?php if ($editing): ?><div class="form-text">You can upload additional files. Files are attached below.</div><?php endif; ?>
             </div>
             <div class="mb-0">
-                <label class="form-label small fw-semibold">Answer Key (optional file)</label>
+                <label class="form-label">Answer Key (optional file)</label>
                 <input type="file" name="answer_key" class="form-control" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.txt">
                 <?php if ($editing && $editing['answer_key']): ?>
                     <div class="form-text">Current answer key: <a href="<?= url('/worksheets/download.php?id=' . $editing['id'] . '&key=1') ?>" target="_blank"><?= e(basename($editing['answer_key'])) ?></a></div>
@@ -430,7 +434,7 @@ require __DIR__ . '/../includes/header.php';
 
     <?php if ($existingFiles): ?>
         <div class="card mb-3">
-            <div class="card-header bg-white fw-semibold">Uploaded Files (<?= count($existingFiles) ?>)</div>
+            <div class="card-header">Uploaded Files (<?= count($existingFiles) ?>)</div>
             <div class="card-body">
                 <div class="list-group">
                     <?php foreach ($existingFiles as $f): ?>
@@ -444,14 +448,13 @@ require __DIR__ . '/../includes/header.php';
         </div>
     <?php endif; ?>
 
-    <div class="d-flex gap-2 mb-4">
+    <div class="form-actions">
+        <a href="<?= url('/worksheets/index.php') ?>" class="btn btn-light">Cancel</a>
         <?php if ($isAdminEdit): ?>
-            <button type="submit" class="btn btn-primary"><i class="fas fa-save me-2"></i>Update Worksheet</button>
-            <a href="<?= url('/worksheets/index.php') ?>" class="btn btn-light">Cancel</a>
+            <button type="submit" class="btn btn-primary"><i class="fas fa-floppy-disk me-2"></i>Update worksheet</button>
         <?php else: ?>
-            <button type="submit" name="action" value="save_draft" class="btn btn-secondary"><i class="fas fa-file-circle-check me-2"></i>Save as Draft</button>
-            <button type="submit" name="action" value="submit" class="btn btn-primary" data-confirm="Submit this worksheet for admin approval?"><i class="fas fa-paper-plane me-2"></i>Submit for Approval</button>
-            <a href="<?= url('/worksheets/index.php') ?>" class="btn btn-light">Cancel</a>
+            <button type="submit" name="action" value="save_draft" class="btn btn-light"><i class="fas fa-file-circle-check me-2"></i>Save as draft</button>
+            <button type="submit" name="action" value="submit" class="btn btn-primary" data-confirm="Submit this worksheet for admin approval?"><i class="fas fa-paper-plane me-2"></i>Submit for approval</button>
         <?php endif; ?>
     </div>
 </form>

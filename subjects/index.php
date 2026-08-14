@@ -65,9 +65,8 @@ require __DIR__ . '/../includes/header.php';
 <div class="row g-4">
     <div class="col-lg-4">
         <div class="card">
-            <div class="card-header bg-white fw-semibold">
-                <i class="fas <?= $editing ? 'fa-pen' : 'fa-plus' ?> me-2 text-primary"></i>
-                <?= $editing ? 'Edit Subject' : 'Add New Subject' ?>
+            <div class="card-header">
+                <span><span class="head-ico soft-primary"><i class="fas <?= $editing ? 'fa-pen' : 'fa-plus' ?>"></i></span><?= $editing ? 'Edit Subject' : 'Add New Subject' ?></span>
             </div>
             <div class="card-body">
                 <form method="post">
@@ -75,16 +74,16 @@ require __DIR__ . '/../includes/header.php';
                     <input type="hidden" name="action" value="<?= $editing ? 'update' : 'create' ?>">
                     <?php if ($editing): ?><input type="hidden" name="id" value="<?= (int)$editing['id'] ?>"><?php endif; ?>
                     <div class="mb-3">
-                        <label class="form-label small fw-semibold">Subject Name</label>
+                        <label class="form-label">Subject Name</label>
                         <input type="text" name="name" class="form-control" placeholder="e.g. Mathematics"
                                value="<?= e($editing['name'] ?? '') ?>" required>
                     </div>
                     <div class="mb-4">
-                        <label class="form-label small fw-semibold">Subject Code</label>
+                        <label class="form-label">Subject Code</label>
                         <input type="text" name="code" class="form-control" placeholder="e.g. MATH" maxlength="20"
                                value="<?= e($editing['code'] ?? '') ?>">
                     </div>
-                    <button type="submit" class="btn btn-primary"><i class="fas fa-save me-2"></i><?= $editing ? 'Update Subject' : 'Save Subject' ?></button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-floppy-disk me-2"></i><?= $editing ? 'Update Subject' : 'Save Subject' ?></button>
                     <?php if ($editing): ?><a href="<?= url('/subjects/index.php') ?>" class="btn btn-light">Cancel</a><?php endif; ?>
                 </form>
             </div>
@@ -92,14 +91,14 @@ require __DIR__ . '/../includes/header.php';
     </div>
     <div class="col-lg-8">
         <div class="card">
-            <div class="card-header bg-white fw-semibold">All Subjects (<?= count($list) ?>)</div>
+            <div class="card-header">All Subjects (<?= count($list) ?>)</div>
             <div class="card-body p-0">
                 <div class="table-responsive">
                     <table class="table table-hover align-middle mb-0">
                         <thead><tr><th>#</th><th>Name</th><th>Code</th><th>Status</th><th class="text-end">Actions</th></tr></thead>
                         <tbody>
                             <?php if (!$list): ?>
-                                <tr><td colspan="5" class="text-center text-muted py-4">No subjects yet.</td></tr>
+                                <tr><td colspan="5"><div class="empty-state"><i class="fas fa-book"></i><p>No subjects yet.</p></div></td></tr>
                             <?php else: ?>
                                 <?php foreach ($list as $row): ?>
                                     <tr>

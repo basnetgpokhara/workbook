@@ -83,9 +83,8 @@ require __DIR__ . '/../includes/header.php';
 <div class="row g-4">
     <div class="col-lg-4">
         <div class="card">
-            <div class="card-header bg-white fw-semibold">
-                <i class="fas <?= $editing ? 'fa-pen' : 'fa-plus' ?> me-2 text-primary"></i>
-                <?= $editing ? 'Edit Academic Year' : 'Add Academic Year' ?>
+            <div class="card-header">
+                <span><span class="head-ico soft-primary"><i class="fas <?= $editing ? 'fa-pen' : 'fa-plus' ?>"></i></span><?= $editing ? 'Edit Academic Year' : 'Add Academic Year' ?></span>
             </div>
             <div class="card-body">
                 <form method="post">
@@ -93,12 +92,12 @@ require __DIR__ . '/../includes/header.php';
                     <input type="hidden" name="action" value="<?= $editing ? 'update' : 'create' ?>">
                     <?php if ($editing): ?><input type="hidden" name="id" value="<?= (int)$editing['id'] ?>"><?php endif; ?>
                     <div class="mb-3">
-                        <label class="form-label small fw-semibold">Year Name</label>
+                        <label class="form-label">Year Name</label>
                         <input type="text" name="name" class="form-control" placeholder="e.g. 2027-2028"
                                value="<?= e($editing['name'] ?? '') ?>" required>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label small fw-semibold">Start Date</label>
+                        <label class="form-label">Start Date</label>
                         <div class="nepali-date">
                             <div class="input-group">
                                 <input type="text" class="form-control ndp-display" readonly placeholder="Select BS date" autocomplete="off">
@@ -108,7 +107,7 @@ require __DIR__ . '/../includes/header.php';
                         </div>
                     </div>
                     <div class="mb-4">
-                        <label class="form-label small fw-semibold">End Date</label>
+                        <label class="form-label">End Date</label>
                         <div class="nepali-date">
                             <div class="input-group">
                                 <input type="text" class="form-control ndp-display" readonly placeholder="Select BS date" autocomplete="off">
@@ -117,7 +116,7 @@ require __DIR__ . '/../includes/header.php';
                             <input type="hidden" name="end_date" class="ndp-ad" value="<?= e($editing['end_date'] ?? '') ?>">
                         </div>
                     </div>
-                    <button type="submit" class="btn btn-primary"><i class="fas fa-save me-2"></i><?= $editing ? 'Update Year' : 'Save Year' ?></button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-floppy-disk me-2"></i><?= $editing ? 'Update Year' : 'Save Year' ?></button>
                     <?php if ($editing): ?><a href="<?= url('/academic_years/index.php') ?>" class="btn btn-light">Cancel</a><?php endif; ?>
                 </form>
             </div>
@@ -125,7 +124,7 @@ require __DIR__ . '/../includes/header.php';
     </div>
     <div class="col-lg-8">
         <div class="card">
-            <div class="card-header bg-white fw-semibold d-flex justify-content-between align-items-center">
+            <div class="card-header d-flex justify-content-between align-items-center">
                 <span><i class="fas fa-calendar-days me-2 text-primary"></i>All Academic Years</span>
                 <?php $activeYearName = db()->query("SELECT name FROM academic_years WHERE is_active = 1 LIMIT 1")->fetchColumn(); ?>
                 <span class="badge bg-primary">Active: <?= e($activeYearName ?: 'None') ?></span>
@@ -136,7 +135,7 @@ require __DIR__ . '/../includes/header.php';
                         <thead><tr><th>Name</th><th>Period</th><th>Current</th><th>Status</th><th class="text-end">Actions</th></tr></thead>
                         <tbody>
                             <?php if (!$list): ?>
-                                <tr><td colspan="5" class="text-center text-muted py-4">No academic years yet.</td></tr>
+                                <tr><td colspan="5"><div class="empty-state"><i class="fas fa-calendar-days"></i><p>No academic years yet.</p></div></td></tr>
                             <?php else: ?>
                                 <?php foreach ($list as $row): ?>
                                     <tr <?= $row['is_active'] ? 'class="table-primary"' : '' ?>>

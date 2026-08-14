@@ -93,7 +93,7 @@ if ($ws) {
                         </div>
                     </div>
                     <div class="text-end">
-                        <span class="badge bg-light text-dark border"><?= e(category_label($ws['category'])) ?></span>
+                        <span class="badge soft-muted"><?= e(category_label($ws['category'])) ?></span>
                         <?= difficulty_badge($ws['difficulty']) ?>
                     </div>
                 </div>
@@ -113,20 +113,20 @@ if ($ws) {
         <div class="row g-3 mb-3">
             <div class="col-lg-6">
                 <div class="card sheet-card h-100">
-                    <div class="card-header bg-white fw-semibold"><i class="fa-solid fa-align-left me-2 text-primary"></i>Description</div>
+                    <div class="card-header"><i class="fa-solid fa-align-left me-2 text-primary"></i>Description</div>
                     <div class="card-body"><?= nl2br(e($ws['description'] ?: 'No description.')) ?></div>
                 </div>
             </div>
             <div class="col-lg-6">
                 <div class="card sheet-card h-100">
-                    <div class="card-header bg-white fw-semibold"><i class="fa-solid fa-list me-2 text-primary"></i>Instructions</div>
+                    <div class="card-header"><i class="fa-solid fa-list me-2 text-primary"></i>Instructions</div>
                     <div class="card-body"><?= nl2br(e($ws['instructions'] ?: 'No instructions.')) ?></div>
                 </div>
             </div>
         </div>
 
         <div class="card sheet-card mb-3">
-            <div class="card-header bg-white fw-semibold"><i class="fa-solid fa-paperclip me-2 text-primary"></i>Files (<?= count($files) ?>)</div>
+            <div class="card-header"><i class="fa-solid fa-paperclip me-2 text-primary"></i>Files (<?= count($files) ?>)</div>
             <div class="card-body">
                 <?php if (!$files): ?>
                     <p class="text-muted small mb-0">No files uploaded for this worksheet yet.</p>

@@ -182,7 +182,7 @@ require __DIR__ . '/includes/header.php';
     <div class="card-body py-3">
         <form method="get" class="row g-2 align-items-end">
             <div class="col-6 col-md-3">
-                <label class="form-label small mb-1">Academic Year</label>
+                <label class="form-label">Academic Year</label>
                 <select name="year_id" class="form-select form-select-sm">
                     <option value="">All</option>
                     <?php foreach ($years as $y): ?>
@@ -191,7 +191,7 @@ require __DIR__ . '/includes/header.php';
                 </select>
             </div>
             <div class="col-6 col-md-3">
-                <label class="form-label small mb-1">Class</label>
+                <label class="form-label">Class</label>
                 <select name="class_id" class="form-select form-select-sm">
                     <option value="">All</option>
                     <?php foreach ($classes as $c): ?>
@@ -200,7 +200,7 @@ require __DIR__ . '/includes/header.php';
                 </select>
             </div>
             <div class="col-6 col-md-3">
-                <label class="form-label small mb-1">Subject</label>
+                <label class="form-label">Subject</label>
                 <select name="subject_id" class="form-select form-select-sm">
                     <option value="">All</option>
                     <?php foreach ($subjects as $s): ?>
@@ -210,7 +210,7 @@ require __DIR__ . '/includes/header.php';
             </div>
             <?php if ($teachers): ?>
                 <div class="col-6 col-md-3">
-                    <label class="form-label small mb-1">Teacher</label>
+                    <label class="form-label">Teacher</label>
                     <select name="teacher_id" class="form-select form-select-sm">
                         <option value="">All</option>
                         <?php foreach ($teachers as $t): ?>
@@ -220,7 +220,7 @@ require __DIR__ . '/includes/header.php';
                 </div>
             <?php endif; ?>
             <div class="col-6 col-md-3">
-                <label class="form-label small mb-1">From Date (BS)</label>
+                <label class="form-label">From Date (BS)</label>
                 <div class="nepali-date">
                     <div class="input-group">
                         <input type="text" class="form-control form-control-sm ndp-display" readonly placeholder="Select BS date" autocomplete="off">
@@ -230,7 +230,7 @@ require __DIR__ . '/includes/header.php';
                 </div>
             </div>
             <div class="col-6 col-md-3">
-                <label class="form-label small mb-1">To Date (BS)</label>
+                <label class="form-label">To Date (BS)</label>
                 <div class="nepali-date">
                     <div class="input-group">
                         <input type="text" class="form-control form-control-sm ndp-display" readonly placeholder="Select BS date" autocomplete="off">
@@ -249,37 +249,34 @@ require __DIR__ . '/includes/header.php';
 
 <!-- Summary cards -->
 <div class="row g-3 mb-4">
-    <div class="col-6 col-lg-3">
-        <div class="card stat-card"><div class="card-body d-flex align-items-center gap-3">
-            <div class="stat-icon bg-primary bg-opacity-10 text-primary"><i class="fas fa-book-open"></i></div>
-            <div><div class="h4 fw-bold mb-0"><?= $wbTotal ?></div><div class="text-muted small">Total Workbooks</div></div>
-        </div></div>
-    </div>
-    <div class="col-6 col-lg-3">
-        <div class="card stat-card"><div class="card-body d-flex align-items-center gap-3">
-            <div class="stat-icon bg-success bg-opacity-10 text-success"><i class="fas fa-circle-check"></i></div>
-            <div><div class="h4 fw-bold mb-0"><?= $wbStatus['approved'] ?></div><div class="text-muted small">Approved Lessons</div></div>
-        </div></div>
-    </div>
-    <div class="col-6 col-lg-3">
-        <div class="card stat-card"><div class="card-body d-flex align-items-center gap-3">
-            <div class="stat-icon bg-info bg-opacity-10 text-info"><i class="fas fa-file-lines"></i></div>
-            <div><div class="h4 fw-bold mb-0"><?= $wsTotal ?></div><div class="text-muted small">Total Worksheets</div></div>
-        </div></div>
-    </div>
-    <div class="col-6 col-lg-3">
-        <div class="card stat-card"><div class="card-body d-flex align-items-center gap-3">
-            <div class="stat-icon bg-warning bg-opacity-10 text-warning"><i class="fas fa-download"></i></div>
-            <div><div class="h4 fw-bold mb-0"><?= $wsDownloads ?></div><div class="text-muted small">Total Downloads</div></div>
-        </div></div>
-    </div>
+    <?php
+    $summary = [
+        ['fa-book-open',    'soft-primary', $wbTotal,              'Total Workbooks'],
+        ['fa-circle-check', 'soft-success', $wbStatus['approved'], 'Approved Lessons'],
+        ['fa-file-lines',   'soft-info',    $wsTotal,              'Total Worksheets'],
+        ['fa-download',     'soft-warning', $wsDownloads,          'Total Downloads'],
+    ];
+    foreach ($summary as [$icon, $tint, $value, $label]):
+    ?>
+        <div class="col-6 col-lg-3">
+            <div class="card stat-card h-100">
+                <div class="card-body">
+                    <span class="stat-icon <?= $tint ?>"><i class="fas <?= $icon ?>"></i></span>
+                    <div>
+                        <div class="stat-value"><?= (int)$value ?></div>
+                        <div class="stat-label"><?= e($label) ?></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <?php endforeach; ?>
 </div>
 
 <div class="row g-4">
     <!-- Workbook status + trend -->
     <div class="col-lg-6">
         <div class="card h-100">
-            <div class="card-header bg-white fw-semibold"><i class="fas fa-book-open me-2 text-primary"></i>Workbook Status Summary</div>
+            <div class="card-header"><span><span class="head-ico soft-primary"><i class="fas fa-book-open"></i></span>Workbook Status Summary</span></div>
             <div class="card-body">
                 <?php
                 $max = max(1, max($wbStatus));
@@ -291,7 +288,7 @@ require __DIR__ . '/includes/header.php';
                             <span class="fw-semibold"><?= ucfirst($s) ?></span>
                             <span><?= $n ?> (<?= $wbTotal ? round($n / $wbTotal * 100) : 0 ?>%)</span>
                         </div>
-                        <div class="progress" style="height:8px;">
+                        <div class="progress">
                             <div class="progress-bar bg-<?= $colors[$s] ?>" style="width: <?= $wbTotal ? round($n / $max * 100) : 0 ?>%;"></div>
                         </div>
                     </div>
@@ -302,7 +299,7 @@ require __DIR__ . '/includes/header.php';
                     <?php foreach ($wbMonthly as $m => $n): ?>
                         <div class="flex-grow-1 text-center">
                             <div class="small fw-semibold"><?= $n ?></div>
-                            <div class="bg-primary rounded-top" style="height: <?= max(3, $n * 4) ?>px; min-width: 100%;"></div>
+                            <div class="rounded-top" style="background:var(--brand-gradient); height: <?= max(3, $n * 4) ?>px; min-width: 100%;"></div>
                             <div class="small text-muted mt-1" style="font-size:.68rem;"><?= $axisMap[$m] ?? date('M', strtotime($m . '-01')) ?></div>
                         </div>
                     <?php endforeach; ?>
@@ -314,7 +311,7 @@ require __DIR__ . '/includes/header.php';
     <!-- Worksheet status -->
     <div class="col-lg-6">
         <div class="card h-100">
-            <div class="card-header bg-white fw-semibold"><i class="fas fa-file-lines me-2 text-success"></i>Worksheet Status Summary</div>
+            <div class="card-header"><span><span class="head-ico soft-success"><i class="fas fa-file-lines"></i></span>Worksheet Status Summary</span></div>
             <div class="card-body">
                 <?php
                 $wmax = max(1, max($wsStatus));
@@ -326,7 +323,7 @@ require __DIR__ . '/includes/header.php';
                             <span class="fw-semibold"><?= ucfirst($s) ?></span>
                             <span><?= $n ?> (<?= $wsTotal ? round($n / $wsTotal * 100) : 0 ?>%)</span>
                         </div>
-                        <div class="progress" style="height:8px;">
+                        <div class="progress">
                             <div class="progress-bar bg-<?= $wcolors[$s] ?>" style="width: <?= $wsTotal ? round($n / $wmax * 100) : 0 ?>%;"></div>
                         </div>
                     </div>
@@ -351,7 +348,7 @@ require __DIR__ . '/includes/header.php';
     <!-- Workbook by teacher -->
     <div class="col-lg-6">
         <div class="card h-100">
-            <div class="card-header bg-white fw-semibold"><i class="fas fa-chalkboard-user me-2 text-primary"></i>Workbook Report by Teacher</div>
+            <div class="card-header"><span><span class="head-ico soft-primary"><i class="fas fa-chalkboard-user"></i></span>Workbook Report by Teacher</span></div>
             <div class="card-body p-0">
                 <div class="table-responsive">
                     <table class="table table-sm table-hover align-middle mb-0">
@@ -378,7 +375,7 @@ require __DIR__ . '/includes/header.php';
     <!-- Worksheets by teacher -->
     <div class="col-lg-6">
         <div class="card h-100">
-            <div class="card-header bg-white fw-semibold"><i class="fas fa-file-circle-check me-2 text-success"></i>Worksheet Report by Teacher</div>
+            <div class="card-header"><span><span class="head-ico soft-success"><i class="fas fa-file-circle-check"></i></span>Worksheet Report by Teacher</span></div>
             <div class="card-body p-0">
                 <div class="table-responsive">
                     <table class="table table-sm table-hover align-middle mb-0">
@@ -403,7 +400,7 @@ require __DIR__ . '/includes/header.php';
     <!-- Workbook by class -->
     <div class="col-lg-6">
         <div class="card h-100">
-            <div class="card-header bg-white fw-semibold"><i class="fas fa-school me-2 text-primary"></i>Workbook Report by Class</div>
+            <div class="card-header"><span><span class="head-ico soft-primary"><i class="fas fa-school"></i></span>Workbook Report by Class</span></div>
             <div class="card-body p-0">
                 <div class="table-responsive">
                     <table class="table table-sm table-hover align-middle mb-0">
@@ -423,7 +420,7 @@ require __DIR__ . '/includes/header.php';
     <!-- Workbook by subject -->
     <div class="col-lg-6">
         <div class="card h-100">
-            <div class="card-header bg-white fw-semibold"><i class="fas fa-book me-2 text-primary"></i>Workbook Report by Subject</div>
+            <div class="card-header"><span><span class="head-ico soft-primary"><i class="fas fa-book"></i></span>Workbook Report by Subject</span></div>
             <div class="card-body p-0">
                 <div class="table-responsive">
                     <table class="table table-sm table-hover align-middle mb-0">

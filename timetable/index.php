@@ -237,7 +237,7 @@ require __DIR__ . '/../includes/header.php';
         <?php if ($teacher['photo']): ?>
             <img src="<?= e(url('/uploads/photos/' . rawurlencode($teacher['photo']))) ?>" class="avatar-sm" style="object-fit:cover;" alt="">
         <?php else: ?>
-            <span class="avatar-sm d-inline-flex align-items-center justify-content-center bg-primary bg-opacity-10 text-primary"><i class="fas fa-user"></i></span>
+            <span class="avatar-sm d-inline-flex align-items-center justify-content-center soft-primary"><i class="fas fa-user"></i></span>
         <?php endif; ?>
         <div>
             <h5 class="mb-0"><?= $canEdit ? 'Timetable: ' : 'My ' ?><?= e($teacher['name']) ?></h5>
@@ -268,16 +268,16 @@ require __DIR__ . '/../includes/header.php';
 <?php endif; ?>
 
 <div class="card">
-    <div class="card-header bg-white fw-semibold d-flex justify-content-between align-items-center">
-        <span><i class="fas fa-calendar-week me-2 text-primary"></i>Weekly Timetable</span>
-        <span class="small text-muted">Today highlighted in blue</span>
+    <div class="card-header">
+        <span><span class="head-ico soft-primary"><i class="fas fa-calendar-week"></i></span>Weekly Timetable</span>
+        <span class="small text-muted fw-normal">Today is highlighted</span>
     </div>
     <div class="card-body p-0 overflow-auto">
         <?php if ($canEdit): ?>
         <form method="post">
             <?= csrf_field() ?>
             <table class="table table-bordered align-middle mb-0 text-center">
-                <thead class="table-light">
+                <thead>
                     <tr>
                         <th style="min-width:110px;">Period</th>
                         <?php foreach ($week as $dayIdx => $dayName): ?>
@@ -311,7 +311,7 @@ require __DIR__ . '/../includes/header.php';
                         </tr>
                         <?php if (isset($breaksByAfter[$p])): $br = $breaksByAfter[$p]; ?>
                             <tr>
-                                <td colspan="<?= count($week) + 1 ?>" class="text-center bg-light py-1">
+                                <td colspan="<?= count($week) + 1 ?>" class="text-center break-row py-1">
                                     <i class="fas fa-mug-hot me-1 text-info"></i><span class="small"><?= e(break_entry_note($br, $scheduleA, $scheduleB)) ?></span>
                                 </td>
                             </tr>
@@ -319,14 +319,14 @@ require __DIR__ . '/../includes/header.php';
                     <?php endfor; ?>
                 </tbody>
             </table>
-            <div class="card-footer bg-white d-flex align-items-center gap-2">
-                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-save me-2"></i>Save Timetable</button>
+            <div class="card-footer d-flex align-items-center gap-2">
+                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk me-2"></i>Save Timetable</button>
                 <span class="text-muted small">Leave a cell as “— free —” to clear it. Cells draw from this teacher’s active assignments.</span>
             </div>
         </form>
         <?php else: ?>
             <table class="table table-hover align-middle mb-0 text-center">
-                <thead class="table-light">
+                <thead>
                     <tr>
                         <th style="min-width:110px;">Period</th>
                         <?php foreach ($week as $dayIdx => $dayName): ?>
@@ -342,7 +342,7 @@ require __DIR__ . '/../includes/header.php';
                                 <?php $label = $ttLabels[$dayIdx][$p] ?? null; ?>
                                 <td class="<?= $dayIdx === $todayIdx ? 'table-primary' : '' ?>">
                                     <?php if ($label && !empty($label['label'])): ?>
-                                        <span class="badge bg-primary bg-opacity-10 text-primary"><?= e($label['label']) ?></span>
+                                        <span class="badge soft-primary"><?= e($label['label']) ?></span>
                                         <?php $ct = cell_period_time((int)$label['class_id'], $p, $classOrderById, $scheduleA, $scheduleB); ?>
                                         <?php if ($ct !== ''): ?><div class="small text-muted mt-1"><?= e($ct) ?></div><?php endif; ?>
                                     <?php else: ?>
@@ -353,7 +353,7 @@ require __DIR__ . '/../includes/header.php';
                         </tr>
                         <?php if (isset($breaksByAfter[$p])): $br = $breaksByAfter[$p]; ?>
                             <tr>
-                                <td colspan="<?= count($week) + 1 ?>" class="text-center bg-light py-1">
+                                <td colspan="<?= count($week) + 1 ?>" class="text-center break-row py-1">
                                     <i class="fas fa-mug-hot me-1 text-info"></i><span class="small"><?= e(break_entry_note($br, $scheduleA, $scheduleB)) ?></span>
                                 </td>
                             </tr>

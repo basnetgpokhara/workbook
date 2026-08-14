@@ -145,23 +145,23 @@ require __DIR__ . '/includes/header.php';
         <form method="post" enctype="multipart/form-data">
             <?= csrf_field() ?>
             <div class="card mb-3">
-                <div class="card-header bg-white fw-semibold"><i class="fas fa-school me-2 text-primary"></i>School Information</div>
+                <div class="card-header"><span><span class="head-ico soft-primary"><i class="fas fa-school"></i></span>School Information</span></div>
                 <div class="card-body">
                     <div class="row g-3">
                         <div class="col-md-8">
-                            <label class="form-label small fw-semibold">School Name</label>
+                            <label class="form-label">School Name</label>
                             <input type="text" name="school_name" class="form-control" value="<?= e(get_setting('school_name')) ?>" required>
                         </div>
                         <div class="col-md-4">
-                            <label class="form-label small fw-semibold">Phone</label>
+                            <label class="form-label">Phone</label>
                             <input type="text" name="school_phone" class="form-control" value="<?= e(get_setting('school_phone')) ?>">
                         </div>
                         <div class="col-md-8">
-                            <label class="form-label small fw-semibold">Address</label>
+                            <label class="form-label">Address</label>
                             <input type="text" name="school_address" class="form-control" value="<?= e(get_setting('school_address')) ?>">
                         </div>
                         <div class="col-md-4">
-                            <label class="form-label small fw-semibold">Email</label>
+                            <label class="form-label">Email</label>
                             <input type="email" name="school_email" class="form-control" value="<?= e(get_setting('school_email')) ?>">
                         </div>
                     </div>
@@ -169,11 +169,11 @@ require __DIR__ . '/includes/header.php';
             </div>
 
             <div class="card mb-3">
-                <div class="card-header bg-white fw-semibold"><i class="fas fa-image me-2 text-primary"></i>Logo &amp; Favicon</div>
+                <div class="card-header"><span><span class="head-ico soft-primary"><i class="fas fa-image"></i></span>Logo &amp; Favicon</span></div>
                 <div class="card-body">
                     <div class="row g-4">
                         <div class="col-md-6">
-                            <label class="form-label small fw-semibold">School Logo</label>
+                            <label class="form-label">School Logo</label>
                             <?php $logo = get_setting('school_logo'); ?>
                             <?php if ($logo): ?>
                                 <img src="<?= e(url('/uploads/photos/' . rawurlencode($logo))) ?>" class="d-block mb-2" style="max-height:80px;" alt="">
@@ -182,7 +182,7 @@ require __DIR__ . '/includes/header.php';
                             <div class="form-text">Shown in the sidebar, landing page, login screen and printed lesson plans. Upload a new one to replace; leave empty to keep.</div>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label small fw-semibold">Favicon (browser tab icon)</label>
+                            <label class="form-label">Favicon (browser tab icon)</label>
                             <?php $favicon = get_setting('school_favicon'); ?>
                             <?php if ($favicon): ?>
                                 <img src="<?= e(url('/uploads/photos/' . rawurlencode($favicon))) ?>" class="d-block mb-2 border rounded p-1" style="max-height:48px;" alt="">
@@ -195,16 +195,16 @@ require __DIR__ . '/includes/header.php';
             </div>
 
             <div class="card mb-3">
-                <div class="card-header bg-white fw-semibold"><i class="fas fa-pen-nib me-2 text-primary"></i>Principal Signature</div>
+                <div class="card-header"><span><span class="head-ico soft-primary"><i class="fas fa-pen-nib"></i></span>Principal Signature</span></div>
                 <div class="card-body">
                     <div class="row g-3">
                         <div class="col-md-6">
-                            <label class="form-label small fw-semibold">Principal Name</label>
+                            <label class="form-label">Principal Name</label>
                             <input type="text" name="principal_name" class="form-control" value="<?= e(get_setting('principal_name')) ?>">
                             <div class="form-text">Shown under the principal's signature on printed lesson plans.</div>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label small fw-semibold">Principal Signature (image)</label>
+                            <label class="form-label">Principal Signature (image)</label>
                             <?php $psig = get_setting('principal_signature'); ?>
                             <?php if ($psig): ?>
                                 <img src="<?= e(url('/uploads/photos/' . rawurlencode($psig))) ?>" class="d-block mb-2" style="max-height:64px; background:#f2f4f8; border:1px solid #e3e8ef; border-radius:.4rem;" alt="">
@@ -217,16 +217,16 @@ require __DIR__ . '/includes/header.php';
             </div>
 
             <div class="card mb-3">
-                <div class="card-header bg-white fw-semibold"><i class="fas fa-gear me-2 text-primary"></i>System Settings</div>
+                <div class="card-header"><span><span class="head-ico soft-primary"><i class="fas fa-gear"></i></span>System Settings</span></div>
                 <div class="card-body">
                     <div class="row g-3">
                         <div class="col-md-6">
-                            <label class="form-label small fw-semibold">Session Timeout (seconds)</label>
+                            <label class="form-label">Session Timeout (seconds)</label>
                             <input type="number" name="session_timeout" class="form-control" min="300" value="<?= e(get_setting('session_timeout', '3600')) ?>">
                             <div class="form-text">Minimum 300 seconds. A cron/system task can enforce this; currently used for reference.</div>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label small fw-semibold">Max Upload Size (MB)</label>
+                            <label class="form-label">Max Upload Size (MB)</label>
                             <input type="number" name="max_upload_size" class="form-control" min="1" value="<?= e(get_setting('max_upload_size', '10')) ?>">
                         </div>
                     </div>
@@ -234,7 +234,7 @@ require __DIR__ . '/includes/header.php';
             </div>
 
             <div class="card mb-3">
-                <div class="card-header bg-white fw-semibold"><i class="fas fa-clock me-2 text-primary"></i>Bell Schedules (per class level)</div>
+                <div class="card-header"><span><span class="head-ico soft-primary"><i class="fas fa-clock"></i></span>Bell Schedules (per class level)</span></div>
                 <div class="card-body">
                     <?php
                     $ppd     = max(1, (int)get_setting('periods_per_day', '10'));
@@ -246,12 +246,12 @@ require __DIR__ . '/includes/header.php';
                     ?>
                     <div class="row g-3 mb-3">
                         <div class="col-md-4">
-                            <label class="form-label small fw-semibold">Periods per day</label>
+                            <label class="form-label">Periods per day</label>
                             <input type="number" name="periods_per_day" id="periods_per_day" class="form-control" min="1" max="<?= $maxPpd ?>" value="<?= (int)$ppd ?>">
                             <div class="form-text">Period 0 … (count − 1).</div>
                         </div>
                         <div class="col-md-8">
-                            <label class="form-label small fw-semibold">Class split (which classes use which schedule)</label>
+                            <label class="form-label">Class split (which classes use which schedule)</label>
                             <select name="period_schedule_split_order_no" class="form-select">
                                 <?php foreach ($classes as $ci): ?>
                                     <option value="<?= (int)$ci['order_no'] ?>" <?= $split === (int)$ci['order_no'] ? 'selected' : '' ?>>
@@ -264,11 +264,11 @@ require __DIR__ . '/includes/header.php';
                     </div>
                     <div class="row g-3 mb-3">
                         <div class="col-md-6">
-                            <label class="form-label small fw-semibold">First schedule name (lower classes)</label>
+                            <label class="form-label">First schedule name (lower classes)</label>
                             <input type="text" name="schedule_a_name" class="form-control" value="<?= e($sA['name']) ?>">
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label small fw-semibold">Second schedule name (higher classes)</label>
+                            <label class="form-label">Second schedule name (higher classes)</label>
                             <input type="text" name="schedule_b_name" class="form-control" value="<?= e($sB['name']) ?>">
                         </div>
                     </div>
@@ -330,10 +330,10 @@ require __DIR__ . '/includes/header.php';
             </div>
 
             <div class="card mb-3">
-                <div class="card-header bg-white fw-semibold"><i class="fas fa-house me-2 text-primary"></i>Home Page Customization</div>
+                <div class="card-header"><span><span class="head-ico soft-primary"><i class="fas fa-house"></i></span>Home Page Customization</span></div>
                 <div class="card-body">
                     <div class="mb-3">
-                        <label class="form-label small fw-semibold">Stats Section Title (over the data cards)</label>
+                        <label class="form-label">Stats Section Title (over the data cards)</label>
                         <input type="text" name="home_stats_title" class="form-control" value="<?= e(get_setting('home_stats_title', 'Trusted across the school')) ?>">
                     </div>
 
@@ -341,11 +341,11 @@ require __DIR__ . '/includes/header.php';
                     <h6 class="fw-bold">Hero Slides</h6>
                     <?php for ($s = 1; $s <= 3; $s++): ?>
                         <div class="border rounded-3 p-3 mb-3">
-                            <label class="form-label small fw-semibold">Slide <?= $s ?> — Eyebrow / Badge</label>
+                            <label class="form-label">Slide <?= $s ?> — Eyebrow / Badge</label>
                             <input type="text" name="home_hero<?= $s ?>_badge" class="form-control mb-2" value="<?= e(get_setting("home_hero{$s}_badge", $s === 1 ? 'Digital Lesson Planning' : ($s === 2 ? 'Smart Worksheet Repository' : 'Secure & Role-Based'))) ?>">
-                            <label class="form-label small fw-semibold">Headline</label>
+                            <label class="form-label">Headline</label>
                             <input type="text" name="home_hero<?= $s ?>_title" class="form-control mb-2" value="<?= e(get_setting("home_hero{$s}_title", $s === 1 ? 'Plan lessons digitally. Share workbooks & worksheets with ease.' : ($s === 2 ? 'A digital repository for every class & subject.' : 'One platform. Three roles.'))) ?>">
-                            <label class="form-label small fw-semibold">Sub-text</label>
+                            <label class="form-label">Sub-text</label>
                             <textarea name="home_hero<?= $s ?>_sub" class="form-control" rows="2"><?= e(get_setting("home_hero{$s}_sub", '')) ?></textarea>
                         </div>
                     <?php endfor; ?>
@@ -353,30 +353,32 @@ require __DIR__ . '/includes/header.php';
                     <hr>
                     <h6 class="fw-bold">About Section</h6>
                     <div class="mb-3">
-                        <label class="form-label small fw-semibold">Title</label>
+                        <label class="form-label">Title</label>
                         <input type="text" name="home_about_title" class="form-control" value="<?= e(get_setting('home_about_title', 'A complete hub for our school')) ?>">
-                        <label class="form-label small fw-semibold mt-2">Text</label>
+                        <label class="form-label mt-2">Text</label>
                         <textarea name="home_about_sub" class="form-control" rows="2"><?= e(get_setting('home_about_sub', '')) ?></textarea>
                     </div>
 
                     <div class="row g-3">
                         <div class="col-md-6">
-                            <label class="form-label small fw-semibold">Workbook Section Title</label>
+                            <label class="form-label">Workbook Section Title</label>
                             <input type="text" name="home_wb_title" class="form-control" value="<?= e(get_setting('home_wb_title', 'Every lesson, logged and approved.')) ?>">
-                            <label class="form-label small fw-semibold mt-2">Workbook Section Text</label>
+                            <label class="form-label mt-2">Workbook Section Text</label>
                             <textarea name="home_wb_sub" class="form-control" rows="2"><?= e(get_setting('home_wb_sub', '')) ?></textarea>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label small fw-semibold">Worksheet Section Title</label>
+                            <label class="form-label">Worksheet Section Title</label>
                             <input type="text" name="home_ws_title" class="form-control" value="<?= e(get_setting('home_ws_title', 'Right worksheet, right class, right day.')) ?>">
-                            <label class="form-label small fw-semibold mt-2">Worksheet Section Text</label>
+                            <label class="form-label mt-2">Worksheet Section Text</label>
                             <textarea name="home_ws_sub" class="form-control" rows="2"><?= e(get_setting('home_ws_sub', '')) ?></textarea>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <button type="submit" class="btn btn-primary"><i class="fas fa-save me-2"></i>Save Settings</button>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary"><i class="fas fa-floppy-disk me-2"></i>Save settings</button>
+            </div>
         </form>
     </div>
 </div>

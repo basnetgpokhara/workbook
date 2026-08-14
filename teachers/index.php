@@ -203,9 +203,8 @@ require __DIR__ . '/../includes/header.php';
 <div class="row g-4">
     <div class="col-lg-4">
         <div class="card">
-            <div class="card-header bg-white fw-semibold">
-                <i class="fas <?= $editing ? 'fa-pen' : 'fa-plus' ?> me-2 text-primary"></i>
-                <?= $editing ? 'Edit Teacher' : 'Add New Teacher' ?>
+            <div class="card-header">
+                <span><span class="head-ico soft-primary"><i class="fas <?= $editing ? 'fa-pen' : 'fa-plus' ?>"></i></span><?= $editing ? 'Edit Teacher' : 'Add New Teacher' ?></span>
             </div>
             <div class="card-body">
                 <form method="post" enctype="multipart/form-data">
@@ -220,23 +219,23 @@ require __DIR__ . '/../includes/header.php';
                     <?php endif; ?>
 
                     <div class="mb-3">
-                        <label class="form-label small fw-semibold">Full Name *</label>
+                        <label class="form-label">Full Name *</label>
                         <input type="text" name="name" class="form-control" value="<?= e($editing['name'] ?? '') ?>" required>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label small fw-semibold">Email *</label>
+                        <label class="form-label">Email *</label>
                         <input type="email" name="email" class="form-control" value="<?= e($editing['email'] ?? '') ?>" required>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label small fw-semibold">Phone</label>
+                        <label class="form-label">Phone</label>
                         <input type="text" name="phone" class="form-control" value="<?= e($editing['phone'] ?? '') ?>">
                     </div>
                     <div class="mb-3">
-                        <label class="form-label small fw-semibold">Password <?= $editing ? '(leave blank to keep)' : '*' ?></label>
+                        <label class="form-label">Password <?= $editing ? '(leave blank to keep)' : '*' ?></label>
                         <input type="password" name="password" class="form-control" placeholder="<?= $editing ? '••••••••' : 'Min 6 characters' ?>" <?= $editing ? '' : 'required minlength="6"' ?>>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label small fw-semibold">Department</label>
+                        <label class="form-label">Department</label>
                         <select name="department_id" class="form-select">
                             <option value="">-- Select Department --</option>
                             <?php foreach ($departments as $d): ?>
@@ -245,15 +244,15 @@ require __DIR__ . '/../includes/header.php';
                         </select>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label small fw-semibold">Qualification</label>
+                        <label class="form-label">Qualification</label>
                         <input type="text" name="qualification" class="form-control" placeholder="e.g. B.Ed. Mathematics" value="<?= e($editing['qualification'] ?? '') ?>">
                     </div>
                     <div class="mb-3">
-                        <label class="form-label small fw-semibold">Designation</label>
+                        <label class="form-label">Designation</label>
                         <input type="text" name="designation" class="form-control" placeholder="e.g. Class Teacher" value="<?= e($editing['designation'] ?? '') ?>">
                     </div>
                     <div class="mb-3">
-                        <label class="form-label small fw-semibold">Join Date</label>
+                        <label class="form-label">Join Date</label>
                         <div class="nepali-date">
                             <div class="input-group">
                                 <input type="text" class="form-control ndp-display" readonly placeholder="Select BS date" autocomplete="off">
@@ -263,18 +262,18 @@ require __DIR__ . '/../includes/header.php';
                         </div>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label small fw-semibold">Status</label>
+                        <label class="form-label">Status</label>
                         <select name="status" class="form-select">
                             <option value="active" <?= !$editing || $editing['status'] === 'active' ? 'selected' : '' ?>>Active</option>
                             <option value="inactive" <?= $editing && $editing['status'] === 'inactive' ? 'selected' : '' ?>>Inactive</option>
                         </select>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label small fw-semibold">Photo</label>
+                        <label class="form-label">Photo</label>
                         <input type="file" name="photo" class="form-control" accept="image/*">
                     </div>
                     <div class="mb-4">
-                        <label class="form-label small fw-semibold">Signature (image)</label>
+                        <label class="form-label">Signature (image)</label>
                         <?php if ($editing && $editing['signature']): ?>
                             <div class="mb-2">
                                 <img src="<?= e(url('/uploads/photos/' . rawurlencode($editing['signature']))) ?>" style="max-height:64px; background:#f2f4f8; border:1px solid #e3e8ef; border-radius:.4rem;" alt="Signature">
@@ -283,7 +282,7 @@ require __DIR__ . '/../includes/header.php';
                         <input type="file" name="signature" class="form-control" accept="image/*">
                         <div class="form-text">Upload the teacher's handwritten signature. It prints on their lesson plans. Leave empty to keep the current one.</div>
                     </div>
-                    <button type="submit" class="btn btn-primary"><i class="fas fa-save me-2"></i><?= $editing ? 'Update Teacher' : 'Save Teacher' ?></button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-floppy-disk me-2"></i><?= $editing ? 'Update Teacher' : 'Save Teacher' ?></button>
                     <?php if ($editing): ?><a href="<?= url('/teachers/index.php') ?>" class="btn btn-light">Cancel</a><?php endif; ?>
                 </form>
             </div>
@@ -292,7 +291,7 @@ require __DIR__ . '/../includes/header.php';
 
     <div class="col-lg-8">
         <div class="card">
-            <div class="card-header bg-white fw-semibold d-flex justify-content-between align-items-center">
+            <div class="card-header d-flex justify-content-between align-items-center">
                 <span><i class="fas fa-chalkboard-user me-2 text-primary"></i>All Teachers (<?= count($list) ?>)</span>
                 <form method="get" class="d-flex gap-2" style="max-width:280px;">
                     <input type="text" name="q" class="form-control form-control-sm" placeholder="Search name / email / phone" value="<?= e($q) ?>">
@@ -305,7 +304,7 @@ require __DIR__ . '/../includes/header.php';
                         <thead><tr><th>Teacher</th><th>Department</th><th>Assignments</th><th>Status</th><th class="text-end">Actions</th></tr></thead>
                         <tbody>
                             <?php if (!$list): ?>
-                                <tr><td colspan="5" class="text-center text-muted py-4">No teachers found.</td></tr>
+                                <tr><td colspan="5"><div class="empty-state"><i class="fas fa-chalkboard-user"></i><p>No teachers found.</p></div></td></tr>
                             <?php else: ?>
                                 <?php foreach ($list as $row): ?>
                                     <tr>
@@ -314,7 +313,7 @@ require __DIR__ . '/../includes/header.php';
                                                 <?php if ($row['photo']): ?>
                                                     <img src="<?= e(url('/uploads/photos/' . rawurlencode($row['photo']))) ?>" class="avatar-sm" style="object-fit:cover;" alt="">
                                                 <?php else: ?>
-                                                    <span class="avatar-sm d-inline-flex align-items-center justify-content-center bg-primary bg-opacity-10 text-primary"><i class="fas fa-user" style="font-size:.75rem;"></i></span>
+                                                    <span class="avatar-sm d-inline-flex align-items-center justify-content-center soft-primary"><i class="fas fa-user" style="font-size:.75rem;"></i></span>
                                                 <?php endif; ?>
                                                 <div>
                                                     <div class="fw-semibold"><?= e($row['name']) ?></div>
@@ -323,7 +322,7 @@ require __DIR__ . '/../includes/header.php';
                                             </div>
                                         </td>
                                         <td><?= e($row['department_name'] ?? '-') ?></td>
-                                        <td><span class="badge bg-light text-dark border"><?= (int)($row['assignment_count'] ?? 0) ?></span></td>
+                                        <td><span class="badge soft-muted"><?= (int)($row['assignment_count'] ?? 0) ?></span></td>
                                         <td><?= status_badge($row['status']) ?></td>
                                         <td class="text-end fc-nowrap">
                                             <a href="<?= url('/teachers/profile.php?id=' . $row['id']) ?>" class="btn btn-sm btn-outline-secondary" title="Profile"><i class="fas fa-eye"></i></a>

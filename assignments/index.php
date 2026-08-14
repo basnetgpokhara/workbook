@@ -174,14 +174,14 @@ require __DIR__ . '/../includes/header.php';
 <div class="row g-4">
     <div class="col-lg-4">
         <div class="card">
-            <div class="card-header bg-white fw-semibold"><i class="fas <?= $editing ? 'fa-pen' : 'fa-plus' ?> me-2 text-primary"></i><?= $editing ? 'Edit Assignment' : 'New Assignment' ?></div>
+            <div class="card-header"><span><span class="head-ico soft-primary"><i class="fas <?= $editing ? 'fa-pen' : 'fa-plus' ?>"></i></span><?= $editing ? 'Edit Assignment' : 'New Assignment' ?></span></div>
             <div class="card-body">
                 <form method="post">
                     <?= csrf_field() ?>
                     <input type="hidden" name="action" value="<?= $editing ? 'update' : 'create' ?>">
                     <?php if ($editing): ?><input type="hidden" name="id" value="<?= (int)$editing['id'] ?>"><?php endif; ?>
                     <div class="mb-3">
-                        <label class="form-label small fw-semibold">Teacher *</label>
+                        <label class="form-label">Teacher *</label>
                         <select name="teacher_id" class="form-select" required>
                             <option value="">-- Select Teacher --</option>
                             <?php foreach ($teachers as $t): ?>
@@ -190,7 +190,7 @@ require __DIR__ . '/../includes/header.php';
                         </select>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label small fw-semibold">Academic Year *</label>
+                        <label class="form-label">Academic Year *</label>
                         <select name="academic_year_id" class="form-select" required>
                             <?php foreach ($years as $y): ?>
                                 <option value="<?= (int)$y['id'] ?>" <?= $editing ? ((int)$editing['academic_year_id'] === (int)$y['id'] ? 'selected' : '') : ($y['is_active'] ? 'selected' : '') ?>><?= e($y['name']) ?> <?= $y['is_active'] ? '(current)' : '' ?></option>
@@ -199,7 +199,7 @@ require __DIR__ . '/../includes/header.php';
                     </div>
                     <div class="row">
                         <div class="col-7 mb-3">
-                            <label class="form-label small fw-semibold">Class *</label>
+                            <label class="form-label">Class *</label>
                             <select name="class_id" class="form-select" required>
                                 <option value="">-- Class --</option>
                                 <?php foreach ($classes as $c): ?>
@@ -208,7 +208,7 @@ require __DIR__ . '/../includes/header.php';
                             </select>
                         </div>
                         <div class="col-5 mb-3">
-                            <label class="form-label small fw-semibold">Section *</label>
+                            <label class="form-label">Section *</label>
                             <select name="section_id" class="form-select" required>
                                 <option value="">-- Sec --</option>
                                 <?php foreach ($sections as $s): ?>
@@ -218,7 +218,7 @@ require __DIR__ . '/../includes/header.php';
                         </div>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label small fw-semibold">Subject *</label>
+                        <label class="form-label">Subject *</label>
                         <select name="subject_id" class="form-select" required>
                             <option value="">-- Select Subject --</option>
                             <?php foreach ($subjects as $sub): ?>
@@ -227,13 +227,13 @@ require __DIR__ . '/../includes/header.php';
                         </select>
                     </div>
                     <div class="mb-4">
-                        <label class="form-label small fw-semibold">Status</label>
+                        <label class="form-label">Status</label>
                         <select name="status" class="form-select">
                             <option value="active" <?= !$editing || $editing['status'] === 'active' ? 'selected' : '' ?>>Active</option>
                             <option value="inactive" <?= $editing && $editing['status'] === 'inactive' ? 'selected' : '' ?>>Inactive</option>
                         </select>
                     </div>
-                    <button type="submit" class="btn btn-primary"><i class="fas fa-save me-2"></i><?= $editing ? 'Update Assignment' : 'Assign Teacher' ?></button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-floppy-disk me-2"></i><?= $editing ? 'Update Assignment' : 'Assign Teacher' ?></button>
                     <?php if ($editing): ?><a href="<?= url('/assignments/index.php') ?>" class="btn btn-light">Cancel</a><?php endif; ?>
                 </form>
             </div>
@@ -242,7 +242,7 @@ require __DIR__ . '/../includes/header.php';
 
     <div class="col-lg-8">
         <div class="card">
-            <div class="card-header bg-white fw-semibold d-flex justify-content-between align-items-center">
+            <div class="card-header d-flex justify-content-between align-items-center">
                 <span><i class="fas fa-list-check me-2 text-primary"></i>Assignments (<?= count($list) ?>)</span>
                 <?php if ($hasFilter): ?>
                     <a href="<?= url('/assignments/index.php') ?>" class="small"><i class="fas fa-xmark me-1"></i>Clear filters</a>
@@ -251,7 +251,7 @@ require __DIR__ . '/../includes/header.php';
             <div class="card-body border-bottom">
                 <form method="get" class="row g-2 align-items-end">
                     <div class="col-auto">
-                        <label class="form-label small fw-semibold mb-1">Teacher</label>
+                        <label class="form-label mb-1">Teacher</label>
                         <select name="teacher_id" class="form-select form-select-sm" style="min-width:160px;">
                             <option value="">All teachers</option>
                             <?php foreach ($teachers as $t): ?>
@@ -260,7 +260,7 @@ require __DIR__ . '/../includes/header.php';
                         </select>
                     </div>
                     <div class="col-auto">
-                        <label class="form-label small fw-semibold mb-1">Year</label>
+                        <label class="form-label mb-1">Year</label>
                         <select name="academic_year_id" class="form-select form-select-sm" style="min-width:150px;">
                             <option value="">All years</option>
                             <?php foreach ($years as $y): ?>
@@ -269,7 +269,7 @@ require __DIR__ . '/../includes/header.php';
                         </select>
                     </div>
                     <div class="col-auto">
-                        <label class="form-label small fw-semibold mb-1">Class</label>
+                        <label class="form-label mb-1">Class</label>
                         <select name="class_id" class="form-select form-select-sm">
                             <option value="">All classes</option>
                             <?php foreach ($classes as $c): ?>
@@ -278,7 +278,7 @@ require __DIR__ . '/../includes/header.php';
                         </select>
                     </div>
                     <div class="col-auto">
-                        <label class="form-label small fw-semibold mb-1">Section</label>
+                        <label class="form-label mb-1">Section</label>
                         <select name="section_id" class="form-select form-select-sm">
                             <option value="">All</option>
                             <?php foreach ($sections as $s): ?>
@@ -287,7 +287,7 @@ require __DIR__ . '/../includes/header.php';
                         </select>
                     </div>
                     <div class="col-auto">
-                        <label class="form-label small fw-semibold mb-1">Subject</label>
+                        <label class="form-label mb-1">Subject</label>
                         <select name="subject_id" class="form-select form-select-sm" style="min-width:150px;">
                             <option value="">All subjects</option>
                             <?php foreach ($subjects as $sub): ?>
@@ -296,7 +296,7 @@ require __DIR__ . '/../includes/header.php';
                         </select>
                     </div>
                     <div class="col-auto">
-                        <label class="form-label small fw-semibold mb-1">Status</label>
+                        <label class="form-label mb-1">Status</label>
                         <select name="status" class="form-select form-select-sm">
                             <option value="">All</option>
                             <option value="active" <?= $f['status'] === 'active' ? 'selected' : '' ?>>Active</option>
@@ -314,7 +314,7 @@ require __DIR__ . '/../includes/header.php';
                         <thead><tr><th>Teacher</th><th>Year</th><th>Class</th><th>Sec</th><th>Subject</th><th>Status</th><th class="text-end">Actions</th></tr></thead>
                         <tbody>
                             <?php if (!$list): ?>
-                                <tr><td colspan="7" class="text-center text-muted py-4">No assignments yet.</td></tr>
+                                <tr><td colspan="7"><div class="empty-state"><i class="fas fa-user-tag"></i><p>No assignments yet.</p></div></td></tr>
                             <?php else: ?>
                                 <?php foreach ($list as $row): ?>
                                     <tr>

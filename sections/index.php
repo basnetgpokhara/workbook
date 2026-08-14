@@ -64,9 +64,8 @@ require __DIR__ . '/../includes/header.php';
 <div class="row g-4">
     <div class="col-lg-4">
         <div class="card">
-            <div class="card-header bg-white fw-semibold">
-                <i class="fas <?= $editing ? 'fa-pen' : 'fa-plus' ?> me-2 text-primary"></i>
-                <?= $editing ? 'Edit Section' : 'Add New Section' ?>
+            <div class="card-header">
+                <span><span class="head-ico soft-primary"><i class="fas <?= $editing ? 'fa-pen' : 'fa-plus' ?>"></i></span><?= $editing ? 'Edit Section' : 'Add New Section' ?></span>
             </div>
             <div class="card-body">
                 <form method="post">
@@ -74,12 +73,12 @@ require __DIR__ . '/../includes/header.php';
                     <input type="hidden" name="action" value="<?= $editing ? 'update' : 'create' ?>">
                     <?php if ($editing): ?><input type="hidden" name="id" value="<?= (int)$editing['id'] ?>"><?php endif; ?>
                     <div class="mb-4">
-                        <label class="form-label small fw-semibold">Section Name</label>
+                        <label class="form-label">Section Name</label>
                         <input type="text" name="name" class="form-control" placeholder="e.g. A" maxlength="10"
                                value="<?= e($editing['name'] ?? '') ?>" required>
                         <div class="form-text">Single letter or short label (A, B, C ...).</div>
                     </div>
-                    <button type="submit" class="btn btn-primary"><i class="fas fa-save me-2"></i><?= $editing ? 'Update Section' : 'Save Section' ?></button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-floppy-disk me-2"></i><?= $editing ? 'Update Section' : 'Save Section' ?></button>
                     <?php if ($editing): ?><a href="<?= url('/sections/index.php') ?>" class="btn btn-light">Cancel</a><?php endif; ?>
                 </form>
             </div>
@@ -87,14 +86,14 @@ require __DIR__ . '/../includes/header.php';
     </div>
     <div class="col-lg-8">
         <div class="card">
-            <div class="card-header bg-white fw-semibold">All Sections (<?= count($list) ?>)</div>
+            <div class="card-header">All Sections (<?= count($list) ?>)</div>
             <div class="card-body p-0">
                 <div class="table-responsive">
                     <table class="table table-hover align-middle mb-0">
                         <thead><tr><th>#</th><th>Name</th><th>Status</th><th class="text-end">Actions</th></tr></thead>
                         <tbody>
                             <?php if (!$list): ?>
-                                <tr><td colspan="4" class="text-center text-muted py-4">No sections yet.</td></tr>
+                                <tr><td colspan="4"><div class="empty-state"><i class="fas fa-table-columns"></i><p>No sections yet.</p></div></td></tr>
                             <?php else: ?>
                                 <?php foreach ($list as $row): ?>
                                     <tr>

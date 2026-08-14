@@ -88,136 +88,169 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
+$schoolName = get_setting('school_name', 'School');
+$appLogo    = get_setting('school_logo');
+$panels = [
+    'super_admin' => ['label' => 'Super Admin', 'icon' => 'fa-user-shield',   'demo' => 'superadmin@school.edu'],
+    'admin'       => ['label' => 'Admin',       'icon' => 'fa-user-gear',     'demo' => 'admin@school.edu'],
+    'teacher'     => ['label' => 'Teacher',     'icon' => 'fa-chalkboard-user','demo' => 'teacher@school.edu'],
+];
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#16233b">
     <title>Login | <?= e(APP_NAME) ?></title>
     <?= favicon_link() ?>
     <link rel="stylesheet" href="<?= url('/assets/mdb/css/mdb.min.css') ?>">
     <link rel="stylesheet" href="<?= url('/assets/fontawesome/css/all.min.css') ?>">
-    <style>
-        body {
-            min-height: 100vh; display: flex; align-items: center; justify-content: center;
-            background: linear-gradient(135deg, #16263a 0%, #2b5a8f 55%, #3b71ca 100%);
-            padding: 1.5rem;
-        }
-        .login-card { max-width: 430px; width: 100%; border: 0; border-radius: .9rem; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
-        .brand-block { text-align: center; padding: 1.6rem 1.5rem 1rem; }
-        .brand-block .logo {
-            width: 64px; height: 64px; margin: 0 auto 0.75rem; border-radius: 1rem;
-            background: linear-gradient(135deg,#3b71ca,#6aa5ff); color: #fff;
-            display: flex; align-items: center; justify-content: center; font-size: 1.7rem;
-        }
-        .role-tab .nav-link { font-size: .85rem; color: #475467; border-radius: .5rem; }
-        .role-tab .nav-link.active { background: #eef3ff; color: #1a56db; font-weight: 600; }
-        .demo-hint { font-size: .78rem; color: #98a2b3; }
-        .login-footer { background: #f8fafc; border-radius: 0 0 .9rem .9rem; padding: .9rem 1.5rem; font-size: .8rem; color: #667085; text-align:center; }
-    </style>
+    <link rel="stylesheet" href="<?= url('/assets/css/app.css') ?>">
 </head>
-<body>
-<div class="card login-card">
-    <div class="brand-block">
-        <?php $appLogo = get_setting('school_logo'); ?>
-        <?php if ($appLogo): ?>
-            <img src="<?= e(url('/uploads/photos/' . rawurlencode($appLogo))) ?>" class="d-block mx-auto mb-3 rounded-3 shadow" style="width:64px;height:64px;object-fit:cover;" alt="">
-        <?php else: ?>
-            <div class="logo"><i class="fas fa-book-open"></i></div>
-        <?php endif; ?>
-        <h4 class="mb-1 fw-bold"><?= e(APP_SHORT_NAME) ?></h4>
-        <p class="text-muted small mb-0"><?= e(get_setting('school_name', 'School')) ?></p>
-        <p class="text-muted mb-0" style="font-size:.78rem;">Teacher Workbook &amp; Worksheet Management</p>
-    </div>
+<body class="auth-body">
 
-    <?php if ($error): ?>
-        <div class="px-5">
-            <div class="alert alert-danger py-2 small"><i class="fas fa-triangle-exclamation me-2"></i><?= e($error) ?></div>
+<!-- Brand / marketing panel -->
+<aside class="auth-aside">
+    <div class="aside-inner">
+        <a href="<?= url('/index.php') ?>" class="d-inline-flex align-items-center gap-2 text-white mb-5">
+            <span class="d-inline-flex align-items-center justify-content-center rounded-3"
+                  style="width:40px;height:40px;background:rgba(255,255,255,.14);">
+                <i class="fas fa-book-open"></i>
+            </span>
+            <span class="fw-bold"><?= e(APP_SHORT_NAME) ?></span>
+        </a>
+        <h2>Plan lessons.<br>Share worksheets.<br>Track it all.</h2>
+        <p class="mt-3 mb-0" style="max-width:30rem;">
+            The digital workbook for <?= e($schoolName) ?> — daily lesson plans, worksheet approvals
+            and teaching records in one place.
+        </p>
+
+        <div class="auth-feature">
+            <span class="f-ico"><i class="fas fa-book-open"></i></span>
+            <div><strong>Digital lesson plans</strong><span>Write, submit and get approval — no paper registers.</span></div>
         </div>
-    <?php endif; ?>
+        <div class="auth-feature">
+            <span class="f-ico"><i class="fas fa-file-circle-check"></i></span>
+            <div><strong>Worksheet library</strong><span>Publish practice sheets and track downloads.</span></div>
+        </div>
+        <div class="auth-feature">
+            <span class="f-ico"><i class="fas fa-chart-pie"></i></span>
+            <div><strong>Insightful reports</strong><span>Class, subject and teacher-wise progress at a glance.</span></div>
+        </div>
+    </div>
+    <div class="aside-inner small" style="opacity:.7;">
+        &copy; <?php $nb = ad_to_bs(date('Y-m-d')); echo $nb ? $nb['year'] : date('Y'); ?> <?= e($schoolName) ?>
+    </div>
+</aside>
 
-    <!-- Role panels -->
-    <ul class="nav nav-pills role-tab justify-content-center gap-1 mx-4 mb-2" id="roleTabs" role="tablist">
-        <li class="nav-item" role="presentation">
-            <button class="nav-link <?= $preselect === 'super_admin' ? 'active' : '' ?>" data-mdb-toggle="tab"
-                    data-mdb-target="#pane-super_admin" type="button" role="tab">Super Admin</button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link <?= $preselect === 'admin' ? 'active' : '' ?>" data-mdb-toggle="tab"
-                    data-mdb-target="#pane-admin" type="button" role="tab">Admin</button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link <?= $preselect === 'teacher' ? 'active' : '' ?>" data-mdb-toggle="tab"
-                    data-mdb-target="#pane-teacher" type="button" role="tab">Teacher</button>
-        </li>
-    </ul>
+<!-- Login form -->
+<main class="auth-main">
+    <div class="auth-card fade-up">
+        <div class="auth-logo">
+            <?php if ($appLogo): ?>
+                <img src="<?= e(url('/uploads/photos/' . rawurlencode($appLogo))) ?>" alt="">
+            <?php else: ?>
+                <i class="fas fa-book-open"></i>
+            <?php endif; ?>
+        </div>
+        <h1 class="auth-title">Welcome back</h1>
+        <p class="auth-sub">Sign in to <?= e($schoolName) ?>'s workbook system.</p>
 
-    <div class="tab-content px-5 pb-3">
-        <?php
-        $panels = [
-            'super_admin' => 'superadmin@school.edu',
-            'admin'       => 'admin@school.edu',
-            'teacher'     => 'teacher@school.edu',
-        ];
-        foreach ($panels as $roleKey => $demoEmail):
-        ?>
-        <div class="tab-pane fade <?= $preselect === $roleKey ? 'show active' : '' ?>" id="pane-<?= $roleKey ?>" role="tabpanel">
-            <form method="post" action="<?= url('/auth/login.php') ?>">
+        <?php if ($error): ?>
+            <div class="alert alert-danger d-flex align-items-start gap-2 mb-3">
+                <i class="fas fa-triangle-exclamation mt-1"></i><span><?= e($error) ?></span>
+            </div>
+        <?php endif; ?>
+
+        <!-- Role selector -->
+        <div class="role-switch" role="tablist">
+            <?php foreach ($panels as $roleKey => $p): ?>
+                <button type="button" role="tab" data-role-tab="<?= e($roleKey) ?>"
+                        class="<?= $preselect === $roleKey ? 'active' : '' ?>">
+                    <i class="fas <?= e($p['icon']) ?>"></i><?= e($p['label']) ?>
+                </button>
+            <?php endforeach; ?>
+        </div>
+
+        <?php foreach ($panels as $roleKey => $p): ?>
+            <form method="post" action="<?= url('/auth/login.php') ?>" data-role-pane="<?= e($roleKey) ?>"
+                  data-submit-once <?= $preselect === $roleKey ? '' : 'hidden' ?>>
                 <?= csrf_field() ?>
                 <input type="hidden" name="role" value="<?= e($roleKey) ?>">
+
                 <div class="mb-3">
-                    <label class="form-label small fw-semibold">Email address</label>
-                    <input type="email" name="email" class="form-control" placeholder="you@school.edu"
-                           value="<?= e($roleKey === $preselect ? $email : '') ?>" required>
+                    <label class="form-label">Email address</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                        <input type="email" name="email" class="form-control" placeholder="you@school.edu"
+                               value="<?= e($roleKey === $preselect ? $email : '') ?>" autocomplete="username" required>
+                    </div>
                 </div>
+
                 <div class="mb-2">
-                    <label class="form-label small fw-semibold">Password</label>
-                    <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+                    <label class="form-label">Password</label>
+                    <div class="input-group pw-field">
+                        <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                        <input type="password" name="password" class="form-control" placeholder="••••••••"
+                               autocomplete="current-password" required>
+                        <button type="button" class="pw-toggle" tabindex="-1" aria-label="Show password">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
                 </div>
+
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                    <a href="<?= url('/auth/forgot-password.php') ?>" class="small text-primary">Forgot password?</a>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="remember-<?= e($roleKey) ?>">
+                        <label class="form-check-label small text-muted" for="remember-<?= e($roleKey) ?>">Remember me</label>
+                    </div>
+                    <a href="<?= url('/auth/forgot-password.php') ?>" class="small">Forgot password?</a>
                 </div>
-                <button type="submit" class="btn btn-primary w-100" style="border-radius: 2rem;">Sign In</button>
-                <div class="demo-hint text-center mt-3">
-                    Demo: <strong><?= e($demoEmail) ?></strong>
+
+                <button type="submit" class="btn btn-primary btn-lg w-100">
+                    Sign in as <?= e($p['label']) ?><i class="fas fa-arrow-right ms-2"></i>
+                </button>
+
+                <div class="auth-note">
+                    <strong class="d-block mb-1 text-muted">Demo credentials</strong>
+                    <?= e($p['demo']) ?> &nbsp;·&nbsp;
+                    <code><?= $roleKey === 'teacher' ? 'Teacher@123' : 'Admin@123' ?></code>
                 </div>
             </form>
-        </div>
         <?php endforeach; ?>
-    </div>
 
-    <div class="login-footer">
-        Default passwords: Super Admin / Admin &rarr; <code>Admin@123</code> &nbsp;|&nbsp; Teacher &rarr; <code>Teacher@123</code>
+        <p class="text-center text-muted small mt-4 mb-0">
+            <a href="<?= url('/index.php') ?>"><i class="fas fa-arrow-left me-1"></i>Back to the public site</a>
+        </p>
     </div>
-</div>
+</main>
 
 <script>
-// Role-panel tabs — vanilla JS switcher (no dependency on MDB's tab plugin,
-// so the panels always reveal regardless of the bundle).
 (function () {
-    var buttons = document.querySelectorAll('.role-tab .nav-link[data-mdb-target]');
-    var panes = document.querySelectorAll('.tab-content .tab-pane');
-
-    panes.forEach(function (p) {
-        // Enforce an initial visible/hidden state from the pre-selected role
-        // (and keep hidden panels collapsed until their tab is clicked).
-        p.dataset.paneId = p.getAttribute('id');
+    // Role tabs — plain JS so panels always work regardless of the MDB bundle.
+    var tabs = document.querySelectorAll('[data-role-tab]');
+    var panes = document.querySelectorAll('[data-role-pane]');
+    tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+            var role = tab.getAttribute('data-role-tab');
+            tabs.forEach(function (t) { t.classList.toggle('active', t === tab); });
+            panes.forEach(function (p) {
+                var on = p.getAttribute('data-role-pane') === role;
+                p.hidden = !on;
+                if (on) { var f = p.querySelector('input[name="email"]'); if (f) f.focus(); }
+            });
+        });
     });
 
-    function select(btn) {
-        var targetId = btn.getAttribute('data-mdb-target').replace(/^#/, '');
-        buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
-        panes.forEach(function (p) {
-            var on = p.dataset.paneId === targetId;
-            p.classList.toggle('show', on);
-            p.classList.toggle('active', on);
-            p.style.display = on ? 'block' : 'none';
+    // Password visibility
+    document.querySelectorAll('.pw-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var input = btn.parentElement.querySelector('input');
+            var show = input.type === 'password';
+            input.type = show ? 'text' : 'password';
+            btn.querySelector('i').className = show ? 'fas fa-eye-slash' : 'fas fa-eye';
         });
-    }
-
-    buttons.forEach(function (btn) {
-        btn.addEventListener('click', function () { select(btn); });
     });
 })();
 </script>
